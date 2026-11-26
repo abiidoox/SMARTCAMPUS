@@ -1,0 +1,2363 @@
+openapi: 3.0.3
+info:
+  title: Smart Campus API
+  version: 1.0.0
+  description: Session-authenticated API for the Smart Campus operations platform.
+    All write operations are CSRF protected.
+paths:
+  /api/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - sessionAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/dashboard/:
+    get:
+      operationId: dashboard_retrieve
+      tags:
+      - dashboard
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+          description: ''
+  /api/monitoring/:
+    get:
+      operationId: monitoring_retrieve
+      tags:
+      - monitoring
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Monitoring'
+          description: ''
+  /api/rooms/:
+    post:
+      operationId: rooms_create
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    get:
+      operationId: rooms_list
+      parameters:
+      - in: query
+        name: building
+        schema:
+          type: string
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - rooms
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRoomList'
+          description: ''
+  /api/rooms/{id}/:
+    get:
+      operationId: rooms_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    patch:
+      operationId: rooms_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoomRequest'
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+    delete:
+      operationId: rooms_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      security:
+      - sessionAuth: []
+      responses:
+        '204':
+          description: No response body
+    put:
+      operationId: rooms_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this room.
+        required: true
+      tags:
+      - rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoomRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Room'
+          description: ''
+  /api/sensors/:
+    post:
+      operationId: sensors_create
+      tags:
+      - sensors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+          description: ''
+    get:
+      operationId: sensors_list
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: room
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: sensor_type
+        schema:
+          type: string
+      tags:
+      - sensors
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSensorList'
+          description: ''
+  /api/sensors/{id}/:
+    get:
+      operationId: sensors_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this sensor.
+        required: true
+      tags:
+      - sensors
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+          description: ''
+    patch:
+      operationId: sensors_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this sensor.
+        required: true
+      tags:
+      - sensors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSensorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSensorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSensorRequest'
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+          description: ''
+    put:
+      operationId: sensors_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this sensor.
+        required: true
+      tags:
+      - sensors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+          description: ''
+  /api/sensors/{id}/deactivate/:
+    post:
+      operationId: sensors_deactivate_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this sensor.
+        required: true
+      tags:
+      - sensors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SensorRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+          description: ''
+  /api/measurements/:
+    get:
+      operationId: measurements_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: recorded_after
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: recorded_before
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: room
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: sensor
+        schema:
+          type: number
+      - in: query
+        name: sensor_type
+        schema:
+          type: string
+      tags:
+      - measurements
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMeasurementList'
+          description: ''
+  /api/measurements/{id}/:
+    get:
+      operationId: measurements_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this measurement.
+        required: true
+      tags:
+      - measurements
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Measurement'
+          description: ''
+  /api/alerts/:
+    get:
+      operationId: alerts_list
+      parameters:
+      - in: query
+        name: created_after
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: created_before
+        schema:
+          type: string
+          format: date-time
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: room
+        schema:
+          type: number
+      - in: query
+        name: rule
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: sensor
+        schema:
+          type: number
+      - in: query
+        name: sensor_type
+        schema:
+          type: string
+      - in: query
+        name: severity
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - alerts
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAlertList'
+          description: ''
+  /api/alerts/active/:
+    get:
+      operationId: alerts_active_retrieve
+      tags:
+      - alerts
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActiveAlerts'
+          description: ''
+  /api/alerts/{id}/:
+    get:
+      operationId: alerts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert.
+        required: true
+      tags:
+      - alerts
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+  /api/alerts/{id}/acknowledge/:
+    post:
+      operationId: alerts_acknowledge_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert.
+        required: true
+      tags:
+      - alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AlertRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AlertRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+          description: ''
+  /api/resources/:
+    post:
+      operationId: resources_create
+      tags:
+      - resources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationalResource'
+          description: ''
+    get:
+      operationId: resources_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: is_available
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: room
+        schema:
+          type: number
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - resources
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEducationalResourceList'
+          description: ''
+  /api/resources/{id}/:
+    get:
+      operationId: resources_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this educational resource.
+        required: true
+      tags:
+      - resources
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationalResource'
+          description: ''
+    patch:
+      operationId: resources_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this educational resource.
+        required: true
+      tags:
+      - resources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationalResourceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationalResourceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEducationalResourceRequest'
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationalResource'
+          description: ''
+    delete:
+      operationId: resources_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this educational resource.
+        required: true
+      tags:
+      - resources
+      security:
+      - sessionAuth: []
+      responses:
+        '204':
+          description: No response body
+    put:
+      operationId: resources_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this educational resource.
+        required: true
+      tags:
+      - resources
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EducationalResourceRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationalResource'
+          description: ''
+  /api/students/:
+    post:
+      operationId: students_create
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    get:
+      operationId: students_list
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - students
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentList'
+          description: ''
+  /api/students/{id}/:
+    get:
+      operationId: students_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    patch:
+      operationId: students_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentRequest'
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+    delete:
+      operationId: students_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      security:
+      - sessionAuth: []
+      responses:
+        '204':
+          description: No response body
+    put:
+      operationId: students_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this student.
+        required: true
+      tags:
+      - students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+          description: ''
+  /api/alert-rules/:
+    post:
+      operationId: alert_rules_create
+      tags:
+      - alert-rules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+          description: ''
+    get:
+      operationId: alert_rules_list
+      parameters:
+      - in: query
+        name: condition_type
+        schema:
+          type: string
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: sensor_type
+        schema:
+          type: string
+      - in: query
+        name: severity
+        schema:
+          type: string
+      tags:
+      - alert-rules
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAlertRuleList'
+          description: ''
+  /api/alert-rules/{id}/:
+    get:
+      operationId: alert_rules_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert rule.
+        required: true
+      tags:
+      - alert-rules
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+          description: ''
+    patch:
+      operationId: alert_rules_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert rule.
+        required: true
+      tags:
+      - alert-rules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertRuleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertRuleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAlertRuleRequest'
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+          description: ''
+    delete:
+      operationId: alert_rules_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert rule.
+        required: true
+      tags:
+      - alert-rules
+      security:
+      - sessionAuth: []
+      responses:
+        '204':
+          description: No response body
+    put:
+      operationId: alert_rules_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this alert rule.
+        required: true
+      tags:
+      - alert-rules
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AlertRuleRequest'
+        required: true
+      security:
+      - sessionAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRule'
+          description: ''
+components:
+  schemas:
+    ActiveAlerts:
+      type: object
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+      required:
+      - count
+      - results
+    ActivityPoint:
+      type: object
+      properties:
+        hour:
+          type: string
+          format: date-time
+        count:
+          type: integer
+      required:
+      - count
+      - hour
+    Alert:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sensor:
+          type: integer
+          readOnly: true
+        sensor_detail:
+          allOf:
+          - $ref: '#/components/schemas/SensorSummary'
+          readOnly: true
+        rule:
+          type: integer
+          readOnly: true
+        rule_detail:
+          allOf:
+          - $ref: '#/components/schemas/AlertRuleSummary'
+          readOnly: true
+        measurement:
+          type: integer
+          readOnly: true
+          nullable: true
+        message:
+          type: string
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        severity_display:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          default: OPEN
+        status_display:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        acknowledged_at:
+          type: string
+          format: date-time
+          nullable: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - measurement
+      - message
+      - rule
+      - rule_detail
+      - sensor
+      - sensor_detail
+      - severity_display
+      - status_display
+    AlertRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          default: OPEN
+        acknowledged_at:
+          type: string
+          format: date-time
+          nullable: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - message
+    AlertRule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        sensor_type_display:
+          type: string
+          readOnly: true
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        condition_type_display:
+          type: string
+          readOnly: true
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        severity_display:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+      required:
+      - condition_type_display
+      - id
+      - name
+      - sensor_type
+      - sensor_type_display
+      - severity_display
+    AlertRuleRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        is_active:
+          type: boolean
+      required:
+      - name
+      - sensor_type
+    AlertRuleSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        sensor_type_display:
+          type: string
+          readOnly: true
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        condition_type_display:
+          type: string
+          readOnly: true
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        severity_display:
+          type: string
+          readOnly: true
+      required:
+      - condition_type_display
+      - id
+      - name
+      - sensor_type
+      - sensor_type_display
+      - severity_display
+    AlertRuleSummaryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+      required:
+      - name
+      - sensor_type
+    CategoryEnum:
+      enum:
+      - BOOK
+      - EQUIPMENT
+      - DIGITAL
+      - OTHER
+      type: string
+      description: |-
+        * `BOOK` - Book
+        * `EQUIPMENT` - Equipment
+        * `DIGITAL` - Digital resource
+        * `OTHER` - Other
+    ConditionTypeEnum:
+      enum:
+      - THRESHOLD
+      - ROOM_CAPACITY
+      type: string
+      description: |-
+        * `THRESHOLD` - Configurable threshold
+        * `ROOM_CAPACITY` - Room capacity
+    Csrf:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    Dashboard:
+      type: object
+      properties:
+        stats:
+          $ref: '#/components/schemas/DashboardStats'
+        recent_alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+        recent_measurements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Measurement'
+        sensors:
+          type: array
+          items:
+            $ref: '#/components/schemas/SensorOverview'
+        activity:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActivityPoint'
+      required:
+      - activity
+      - recent_alerts
+      - recent_measurements
+      - sensors
+      - stats
+    DashboardStats:
+      type: object
+      properties:
+        active_rooms:
+          type: integer
+        total_rooms:
+          type: integer
+        active_sensors:
+          type: integer
+        total_sensors:
+          type: integer
+        total_measurements:
+          type: integer
+        active_alerts:
+          type: integer
+        open_alerts:
+          type: integer
+        acknowledged_alerts:
+          type: integer
+      required:
+      - acknowledged_alerts
+      - active_alerts
+      - active_rooms
+      - active_sensors
+      - open_alerts
+      - total_measurements
+      - total_rooms
+      - total_sensors
+    EducationalResource:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        category_display:
+          type: string
+          readOnly: true
+        location:
+          type: string
+          maxLength: 200
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        is_available:
+          type: boolean
+        room:
+          type: integer
+          nullable: true
+        room_detail:
+          allOf:
+          - $ref: '#/components/schemas/RoomSummary'
+          readOnly: true
+      required:
+      - category_display
+      - id
+      - room_detail
+      - title
+    EducationalResourceRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        location:
+          type: string
+          maxLength: 200
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        is_available:
+          type: boolean
+        room:
+          type: integer
+          nullable: true
+      required:
+      - title
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+      required:
+      - password
+      - username
+    LoginResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+      - user
+    Measurement:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sensor:
+          type: integer
+          readOnly: true
+        sensor_detail:
+          allOf:
+          - $ref: '#/components/schemas/SensorSummary'
+          readOnly: true
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        recorded_at:
+          type: string
+          format: date-time
+        received_at:
+          type: string
+          format: date-time
+          readOnly: true
+        message_id:
+          type: string
+          format: uuid
+      required:
+      - id
+      - received_at
+      - recorded_at
+      - sensor
+      - sensor_detail
+      - value
+    Monitoring:
+      type: object
+      properties:
+        grafana_url:
+          type: string
+          format: uri
+      required:
+      - grafana_url
+    PaginatedAlertList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+    PaginatedAlertRuleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AlertRule'
+    PaginatedEducationalResourceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationalResource'
+    PaginatedMeasurementList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Measurement'
+    PaginatedRoomList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Room'
+    PaginatedSensorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sensor'
+    PaginatedStudentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Student'
+    PatchedAlertRuleRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        condition_type:
+          $ref: '#/components/schemas/ConditionTypeEnum'
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        is_active:
+          type: boolean
+    PatchedEducationalResourceRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        location:
+          type: string
+          maxLength: 200
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        is_available:
+          type: boolean
+        room:
+          type: integer
+          nullable: true
+    PatchedRoomRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        building:
+          type: string
+          minLength: 1
+          maxLength: 100
+        floor:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+    PatchedSensorRequest:
+      type: object
+      properties:
+        device_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        room:
+          type: integer
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+    PatchedStudentRequest:
+      type: object
+      properties:
+        student_number:
+          type: string
+          minLength: 1
+          maxLength: 30
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        is_active:
+          type: boolean
+    Room:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 100
+        building:
+          type: string
+          maxLength: 100
+        floor:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+        sensor_count:
+          type: integer
+          readOnly: true
+        resource_count:
+          type: integer
+          readOnly: true
+      required:
+      - building
+      - capacity
+      - code
+      - id
+      - name
+      - resource_count
+      - sensor_count
+    RoomRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        building:
+          type: string
+          minLength: 1
+          maxLength: 100
+        floor:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        capacity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_active:
+          type: boolean
+      required:
+      - building
+      - capacity
+      - code
+      - name
+    RoomSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 20
+        name:
+          type: string
+          maxLength: 100
+        building:
+          type: string
+          maxLength: 100
+        floor:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - building
+      - code
+      - id
+      - name
+    RoomSummaryRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        building:
+          type: string
+          minLength: 1
+          maxLength: 100
+        floor:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - building
+      - code
+      - name
+    Sensor:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        device_id:
+          type: string
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        sensor_type_display:
+          type: string
+          readOnly: true
+        room:
+          type: integer
+        room_detail:
+          allOf:
+          - $ref: '#/components/schemas/RoomSummary'
+          readOnly: true
+        unit:
+          type: string
+          maxLength: 10
+        is_active:
+          type: boolean
+        last_seen_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - device_id
+      - id
+      - last_seen_at
+      - room
+      - room_detail
+      - sensor_type
+      - sensor_type_display
+      - unit
+    SensorOverview:
+      type: object
+      properties:
+        id:
+          type: integer
+        device_id:
+          type: string
+        sensor_type:
+          type: string
+        sensor_type_display:
+          type: string
+        unit:
+          type: string
+        room_code:
+          type: string
+        room_name:
+          type: string
+        is_active:
+          type: boolean
+        last_seen_at:
+          type: string
+          format: date-time
+          nullable: true
+        latest_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        latest_recorded_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - device_id
+      - id
+      - is_active
+      - last_seen_at
+      - latest_recorded_at
+      - latest_value
+      - room_code
+      - room_name
+      - sensor_type
+      - sensor_type_display
+      - unit
+    SensorRequest:
+      type: object
+      properties:
+        device_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        room:
+          type: integer
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 10
+        is_active:
+          type: boolean
+      required:
+      - device_id
+      - room
+      - sensor_type
+      - unit
+    SensorSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        device_id:
+          type: string
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        sensor_type_display:
+          type: string
+          readOnly: true
+        room_code:
+          type: string
+          readOnly: true
+        room_name:
+          type: string
+          readOnly: true
+        unit:
+          type: string
+          maxLength: 10
+      required:
+      - device_id
+      - id
+      - room_code
+      - room_name
+      - sensor_type
+      - sensor_type_display
+      - unit
+    SensorSummaryRequest:
+      type: object
+      properties:
+        device_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        sensor_type:
+          $ref: '#/components/schemas/SensorTypeEnum'
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 10
+      required:
+      - device_id
+      - sensor_type
+      - unit
+    SensorTypeEnum:
+      enum:
+      - TEMPERATURE
+      - HUMIDITY
+      - OCCUPANCY
+      type: string
+      description: |-
+        * `TEMPERATURE` - Temperature
+        * `HUMIDITY` - Humidity
+        * `OCCUPANCY` - Occupancy
+    SeverityEnum:
+      enum:
+      - INFO
+      - WARNING
+      - CRITICAL
+      type: string
+      description: |-
+        * `INFO` - Info
+        * `WARNING` - Warning
+        * `CRITICAL` - Critical
+    StatusEnum:
+      enum:
+      - OPEN
+      - ACKNOWLEDGED
+      - RESOLVED
+      type: string
+      description: |-
+        * `OPEN` - Open
+        * `ACKNOWLEDGED` - Acknowledged
+        * `RESOLVED` - Resolved
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        student_number:
+          type: string
+          maxLength: 30
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        is_active:
+          type: boolean
+        full_name:
+          type: string
+          readOnly: true
+      required:
+      - first_name
+      - full_name
+      - id
+      - last_name
+      - student_number
+    StudentRequest:
+      type: object
+      properties:
+        student_number:
+          type: string
+          minLength: 1
+          maxLength: 30
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        is_active:
+          type: boolean
+      required:
+      - first_name
+      - last_name
+      - student_number
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        is_staff:
+          type: boolean
+          readOnly: true
+        is_superuser:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        last_login:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+        display_name:
+          type: string
+          readOnly: true
+        initials:
+          type: string
+          readOnly: true
+        role:
+          type: string
+          readOnly: true
+      required:
+      - date_joined
+      - display_name
+      - email
+      - first_name
+      - id
+      - initials
+      - is_active
+      - is_staff
+      - is_superuser
+      - last_login
+      - last_name
+      - role
+      - username
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+      description: Django session cookie. Send X-CSRFToken for unsafe methods.
