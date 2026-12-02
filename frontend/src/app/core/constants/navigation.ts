@@ -25,6 +25,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Measurements', icon: 'chart-line', route: '/measurements' },
       { label: 'Alerts', icon: 'bell', route: '/alerts', badge: 'alerts' },
       { label: 'Monitoring', icon: 'activity', route: '/monitoring' },
+      { label: 'Simulator', icon: 'cpu', route: '/simulator', roles: ['staff', 'superuser'] },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import time
 import uuid
@@ -8,12 +9,12 @@ import paho.mqtt.client as mqtt
 
 
 # MQTT configuration
-MQTT_HOST = "localhost"
-MQTT_PORT = 1883
-MQTT_TOPIC = "smartcampus/measurements"
+MQTT_HOST = os.environ.get("MQTT_HOST", "localhost")
+MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
+MQTT_TOPIC = os.environ.get("MQTT_TOPIC", "smartcampus/measurements")
 
 # Delay between measurement cycles, in seconds
-INTERVAL = 5
+INTERVAL = int(os.environ.get("SIMULATOR_INTERVAL", "5"))
 
 # Demo sensors already registered in Django
 SENSORS = [

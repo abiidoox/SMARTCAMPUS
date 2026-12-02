@@ -50,6 +50,7 @@ from .serializers import (
     StudentSerializer,
     UserSerializer,
 )
+from campus import simulator_runtime
 
 
 @method_decorator(ensure_csrf_cookie, name="dispatch")
@@ -180,6 +181,22 @@ class MonitoringView(APIView):
     @extend_schema(responses=MonitoringSerializer)
     def get(self, request):
         return Response({"grafana_url": settings.GRAFANA_DASHBOARD_URL})
+
+
+@extend_schema(responses={200: dict})
+class SimulatorView(APIView):
+    permission_classes = [IsAuthenticated, IsStaff]
+
+    def get(self, request):
+        return Response(simulator_runtime.status())
+
+    @extend_schema(request=None)
+    def post(self, request):
+        return Response(simulator_runtime.start())
+
+    @extend_schema(request=None)
+    def delete(self, request):
+        return Response(simulator_runtime.stop())
 
 
 class RoomViewSet(viewsets.ModelViewSet):

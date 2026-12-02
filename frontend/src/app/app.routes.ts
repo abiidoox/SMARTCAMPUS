@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
-import { superuserGuard } from './core/guards/role.guard';
+import { staffGuard, superuserGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
@@ -83,6 +83,13 @@ export const routes: Routes = [
           import('./features/monitoring/monitoring-page').then(
             (m) => m.MonitoringPageComponent,
           ),
+      },
+      {
+        path: 'simulator',
+        title: 'Simulator Console · Smart Campus',
+        canActivate: [staffGuard],
+        loadComponent: () =>
+          import('./features/simulator/simulator-page').then((m) => m.SimulatorPageComponent),
       },
       {
         path: 'settings',

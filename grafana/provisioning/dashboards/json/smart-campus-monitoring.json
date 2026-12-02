@@ -64,7 +64,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, m.value AS value, s.device_id AS metric FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'TEMPERATURE' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 28 THEN m.value END AS \"Normal temperature\", CASE WHEN m.value > 28 THEN m.value END AS \"High temperature\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'TEMPERATURE' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -138,7 +138,16 @@
                   },
                   "unit": "celsius"
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": { "id": "byName", "options": "Normal temperature" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "High temperature" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
+                  }
+                ]
               },
               "options": {
                 "annotations": {
@@ -178,7 +187,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, m.value AS value, s.device_id AS metric FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'HUMIDITY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 70 THEN m.value END AS \"Normal humidity\", CASE WHEN m.value > 70 THEN m.value END AS \"High humidity\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'HUMIDITY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -252,7 +261,16 @@
                   },
                   "unit": "percent"
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": { "id": "byName", "options": "Normal humidity" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "High humidity" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
+                  }
+                ]
               },
               "options": {
                 "annotations": {
@@ -292,7 +310,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, m.value AS value, s.device_id AS metric FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'OCCUPANCY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= r.capacity THEN m.value END AS \"Within room capacity\", CASE WHEN m.value > r.capacity THEN m.value END AS \"Over room capacity\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id JOIN campus_room r ON r.id = s.room_id WHERE s.sensor_type = 'OCCUPANCY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -307,7 +325,7 @@
           "description": "",
           "id": 3,
           "links": [],
-          "title": "Occupancy",
+          "title": "Occupancy trend",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
@@ -366,7 +384,16 @@
                   },
                   "unit": "short"
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": { "id": "byName", "options": "Within room capacity" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
+                  },
+                  {
+                    "matcher": { "id": "byName", "options": "Over room capacity" },
+                    "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
+                  }
+                ]
               },
               "options": {
                 "annotations": {
@@ -421,7 +448,7 @@
           "description": "",
           "id": 4,
           "links": [],
-          "title": "Active Alerts",
+          "title": "Open and acknowledged alerts",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -497,7 +524,7 @@
           "description": "",
           "id": 5,
           "links": [],
-          "title": "Total Alerts Generated",
+          "title": "Total alert history",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -573,7 +600,7 @@
           "description": "",
           "id": 6,
           "links": [],
-          "title": "Recent Alerts",
+          "title": "Recent alert queue",
           "vizConfig": {
             "group": "table",
             "kind": "VizConfig",
@@ -630,7 +657,7 @@
               "height": 8,
               "width": 12,
               "x": 0,
-              "y": 0
+              "y": 4
             }
           },
           {
@@ -643,7 +670,7 @@
               "height": 8,
               "width": 12,
               "x": 12,
-              "y": 0
+              "y": 4
             }
           },
           {
@@ -656,7 +683,7 @@
               "height": 8,
               "width": 12,
               "x": 0,
-              "y": 8
+              "y": 12
             }
           },
           {
@@ -666,10 +693,10 @@
                 "kind": "ElementReference",
                 "name": "panel-6"
               },
-              "height": 12,
-              "width": 11,
+              "height": 8,
+              "width": 12,
               "x": 12,
-              "y": 8
+              "y": 12
             }
           },
           {
@@ -680,9 +707,9 @@
                 "name": "panel-4"
               },
               "height": 4,
-              "width": 6,
+              "width": 12,
               "x": 0,
-              "y": 16
+              "y": 0
             }
           },
           {
@@ -693,18 +720,18 @@
                 "name": "panel-5"
               },
               "height": 4,
-              "width": 6,
-              "x": 6,
-              "y": 16
+              "width": 12,
+              "x": 12,
+              "y": 0
             }
           }
         ]
       }
     },
     "links": [],
-    "liveNow": false,
+    "liveNow": true,
     "preload": false,
-    "tags": [],
+    "tags": ["operations", "iot", "campus"],
     "timeSettings": {
       "autoRefresh": "5s",
       "autoRefreshIntervals": [
@@ -725,7 +752,7 @@
       "timezone": "browser",
       "to": "now"
     },
-    "title": "Smart Campus Monitoring",
+    "title": "Campus Operations Control Room",
     "variables": []
   }
 }

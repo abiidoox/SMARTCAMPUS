@@ -216,3 +216,10 @@ export interface DashboardData {
 export interface MonitoringConfig {
   grafana_url: string;
 }
+
+export interface SimulatorStatus {
+  running: boolean;
+  pid: number | null;
+  interval_seconds: number;
+  sensor_count: number;
+}

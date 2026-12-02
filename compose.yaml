@@ -57,6 +57,7 @@ services:
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - ./backend:/app
+      - ./iot-simulator:/simulator:ro
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
@@ -67,6 +68,9 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DB_HOST: db
       DB_PORT: 5432
+      SIMULATOR_PATH: /simulator
+      SIMULATOR_MQTT_HOST: mqtt
+      SIMULATOR_MQTT_PORT: "1883"
     depends_on:
       db:
         condition: service_healthy

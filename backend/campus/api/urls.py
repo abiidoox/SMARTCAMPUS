@@ -16,6 +16,7 @@ from .views import (
     MonitoringView,
     RoomViewSet,
     SensorViewSet,
+    SimulatorView,
     StudentViewSet,
 )
 
@@ -35,6 +36,7 @@ urlpatterns = [
     path("auth/me/", MeView.as_view(), name="api-auth-me"),
     path("dashboard/", DashboardView.as_view(), name="api-dashboard"),
     path("monitoring/", MonitoringView.as_view(), name="api-monitoring"),
+    path("simulator/", SimulatorView.as_view(), name="api-simulator"),
     path("schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("docs/", SpectacularSwaggerView.as_view(url_name="api-schema"), name="api-docs"),
     path("redoc/", SpectacularRedocView.as_view(url_name="api-schema"), name="api-redoc"),

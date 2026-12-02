@@ -10,106 +10,47 @@ import { ButtonLinkComponent } from '../../shared/ui/button/button-link';
 import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
 import { ErrorStateComponent } from '../../shared/ui/error-state/error-state';
 import { IconComponent } from '../../shared/ui/icon/icon';
-import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert';
 import { PageHeaderComponent } from '../../shared/ui/page-header/page-header';
 import { SkeletonComponent } from '../../shared/ui/skeleton/skeleton';
 
 @Component({
   selector: 'app-monitoring-page',
-  imports: [
-    ButtonComponent,
-    ButtonLinkComponent,
-    EmptyStateComponent,
-    ErrorStateComponent,
-    IconComponent,
-    InlineAlertComponent,
-    PageHeaderComponent,
-    SkeletonComponent,
-  ],
+  imports: [ButtonComponent, ButtonLinkComponent, EmptyStateComponent, ErrorStateComponent, IconComponent, PageHeaderComponent, SkeletonComponent],
   template: `
     <app-page-header
       title="Monitoring"
-      description="Embedded Grafana dashboards for time-series campus telemetry."
+      description="Live telemetry, occupancy, and alert activity from the campus sensor network."
     >
-      <app-button variant="outline" [loading]="loading()" (click)="load()">
-        <app-icon icon name="refresh-cw" [size]="16" />
-        Refresh
+      <app-button variant="outline" [loading]="loading()" (click)="reloadFrame()">
+        <app-icon icon name="refresh-cw" [size]="16" /> Refresh
       </app-button>
       @if (grafanaUrl()) {
         <app-button-link [href]="grafanaUrl()" [external]="true">
-          <app-icon icon name="external-link" [size]="16" />
-          Open in Grafana
+          <app-icon icon name="external-link" [size]="16" /> Open in Grafana
         </app-button-link>
       }
     </app-page-header>
 
     @if (error() && !config()) {
-      <div class="card">
-        <app-error-state [error]="error()" (retry)="load()" />
-      </div>
+      <div class="card"><app-error-state [error]="error()" (retry)="load()" /></div>
     } @else if (!config()) {
-      <div class="card p-5">
-        <app-skeleton width="30%" height="1rem" />
-        <app-skeleton width="100%" height="26rem" class="mt-4" />
-      </div>
+      <div class="card p-5"><app-skeleton width="30%" height="1rem" /><app-skeleton width="100%" height="36rem" class="mt-4" /></div>
     } @else if (!grafanaUrl()) {
-      <div class="card">
-        <app-empty-state
-          icon="activity"
-          title="Monitoring dashboard not configured"
-          description="Set GRAFANA_DASHBOARD_URL on the backend to embed a Grafana dashboard here."
-        />
-      </div>
+      <div class="card"><app-empty-state icon="activity" title="Monitoring dashboard not configured" description="Set GRAFANA_DASHBOARD_URL on the backend to embed a Grafana dashboard here." /></div>
     } @else {
-      <div class="mb-4">
-        <app-inline-alert tone="info" title="Embedded dashboard">
-          This view is rendered directly by Grafana. If the dashboard does not load,
-          embedding may be disabled on the Grafana instance — use
-          <a
-            [href]="grafanaUrl()"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-medium underline underline-offset-2"
-            >Open in Grafana</a
-          >.
-        </app-inline-alert>
-      </div>
-
-      <section class="card overflow-hidden" aria-labelledby="grafana-title">
-        <div class="card-header">
-          <div class="min-w-0">
-            <h2 id="grafana-title" class="section-title">Grafana dashboard</h2>
-            <p class="mt-0.5 truncate text-xs text-muted">
-              {{ grafanaUrl() }}
-            </p>
-          </div>
-          <button
-            type="button"
-            class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-2.5 text-xs font-medium text-ink-soft shadow-xs transition-colors hover:bg-surface-subtle"
-            (click)="reloadFrame()"
-          >
-            <app-icon name="refresh-cw" [size]="13" />
-            Reload frame
-          </button>
+      <section class="card overflow-hidden" aria-label="Live Smart Campus dashboard">
+        <div class="flex items-center justify-between border-b border-line bg-surface-subtle px-4 py-2.5 sm:px-5">
+          <div class="flex items-center gap-2 text-xs text-muted"><span class="size-2 rounded-full bg-success-500" aria-hidden="true"></span>Live telemetry dashboard</div>
+          <span class="text-xs text-faint">Refreshes every 5 seconds</span>
         </div>
-
-        <div class="relative bg-surface-subtle">
+        <div class="relative bg-surface">
           @if (frameLoading()) {
-            <div class="absolute inset-0 z-10 flex items-center justify-center bg-surface">
-              <div class="flex items-center gap-2 text-sm text-muted">
-                <app-icon name="spinner" [size]="16" class="animate-spin" />
-                Loading Grafana dashboard…
-              </div>
+            <div class="absolute inset-0 z-10 flex items-center justify-center bg-surface" role="status">
+              <div class="flex items-center gap-2 text-sm text-muted"><app-icon name="spinner" [size]="16" class="animate-spin" /> Loading dashboard…</div>
             </div>
           }
-
           @if (frameUrl()) {
-            <iframe
-              [src]="frameUrl()"
-              title="Grafana campus monitoring dashboard"
-              class="h-[72vh] min-h-[480px] w-full border-0"
-              (load)="frameLoading.set(false)"
-            ></iframe>
+            <iframe [src]="frameUrl()" title="Smart Campus live monitoring dashboard" class="h-[calc(100vh-15rem)] min-h-[600px] w-full border-0" (load)="frameLoading.set(false)"></iframe>
           }
         </div>
       </section>
@@ -120,7 +61,6 @@ import { SkeletonComponent } from '../../shared/ui/skeleton/skeleton';
 export class MonitoringPageComponent implements OnInit {
   private readonly dashboard = inject(DashboardService);
   private readonly sanitizer = inject(DomSanitizer);
-
   protected readonly config = signal<MonitoringConfig | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal<ApiError | null>(null);
@@ -128,46 +68,29 @@ export class MonitoringPageComponent implements OnInit {
   protected readonly frameLoading = signal(true);
   protected readonly grafanaUrl = computed(() => this.config()?.grafana_url ?? '');
 
-  ngOnInit(): void {
-    void this.load();
-  }
+  ngOnInit(): void { void this.load(); }
 
   protected async load(): Promise<void> {
-    this.loading.set(true);
-    this.error.set(null);
-    try {
-      const config = await firstValueFrom(this.dashboard.monitoring());
-      this.config.set(config);
-      this.frameUrl.set(this.safeFrameUrl(config.grafana_url));
-    } catch (error) {
-      this.error.set(ApiError.from(error));
-    } finally {
-      this.loading.set(false);
-    }
+    this.loading.set(true); this.error.set(null);
+    try { const config = await firstValueFrom(this.dashboard.monitoring()); this.config.set(config); this.frameUrl.set(this.safeFrameUrl(config.grafana_url)); }
+    catch (error) { this.error.set(ApiError.from(error)); }
+    finally { this.loading.set(false); }
   }
 
   protected reloadFrame(): void {
     const url = this.grafanaUrl();
-    if (!url) {
-      return;
-    }
-    this.frameLoading.set(true);
-    this.frameUrl.set(null);
+    if (!url) { void this.load(); return; }
+    this.frameLoading.set(true); this.frameUrl.set(null);
     setTimeout(() => this.frameUrl.set(this.safeFrameUrl(url)), 50);
   }
 
   private safeFrameUrl(value: string): SafeResourceUrl | null {
-    if (!value) {
-      return null;
-    }
+    if (!value) return null;
     try {
       const url = new URL(value);
-      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-        return null;
-      }
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+      url.searchParams.set('kiosk', 'tv');
       return this.sanitizer.bypassSecurityTrustResourceUrl(url.toString());
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
 }
