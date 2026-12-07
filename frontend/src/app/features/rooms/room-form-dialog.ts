@@ -30,11 +30,11 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
   template: `
     <app-modal
       [open]="open()"
-      [title]="room() ? 'Edit room' : 'Add room'"
+      [title]="room() ? 'Modifier la salle' : 'Ajouter la salle'"
       [description]="
         room()
-          ? 'Update the room details used across sensors and resources.'
-          : 'Register a physical space for sensors and campus resources.'
+          ? 'Modifiez les détails de la salle associée aux capteurs et aux ressources.'
+          : 'Enregistrez une salle pour y associer des capteurs et des ressources.'
       "
       (closed)="closed.emit()"
     >
@@ -45,7 +45,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Room code"
+            label="Code de la salle"
             forId="room-code"
             [required]="true"
             [error]="error('code')"
@@ -55,13 +55,13 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
               type="text"
               class="field-input"
               formControlName="code"
-              placeholder="e.g. A-101"
+              placeholder="p. ex. A-101"
               autocomplete="off"
             />
           </app-field>
 
           <app-field
-            label="Building"
+            label="Bâtiment"
             forId="room-building"
             [required]="true"
             [error]="error('building')"
@@ -71,14 +71,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
               type="text"
               class="field-input"
               formControlName="building"
-              placeholder="e.g. Main building"
+              placeholder="p. ex. Bâtiment principal"
               autocomplete="off"
             />
           </app-field>
         </div>
 
         <app-field
-          label="Room name"
+          label="Nom de la salle"
           forId="room-name"
           [required]="true"
           [error]="error('name')"
@@ -88,16 +88,16 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             type="text"
             class="field-input"
             formControlName="name"
-            placeholder="e.g. Computer lab 1"
+            placeholder="p. ex. Salle informatique 1"
             autocomplete="off"
           />
         </app-field>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Floor"
+            label="Étage"
             forId="room-floor"
-            hint="Use 0 for the ground floor."
+            hint="Saisissez 0 pour le rez-de-chaussée."
             [error]="error('floor')"
           >
             <input
@@ -110,9 +110,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
           </app-field>
 
           <app-field
-            label="Capacity"
+            label="Capacité"
             forId="room-capacity"
-            hint="Maximum number of occupants."
+            hint="Nombre maximal d’occupants."
             [error]="error('capacity')"
           >
             <input
@@ -127,14 +127,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         </div>
 
         <app-toggle formControlName="is_active">
-          Room is active and available for sensors
+          La salle est active et peut accueillir des capteurs
         </app-toggle>
       </form>
 
       <div footer class="flex w-full items-center justify-end gap-2">
-        <app-button variant="outline" (click)="closed.emit()">Cancel</app-button>
+        <app-button variant="outline" (click)="closed.emit()">Annuler</app-button>
         <app-button [loading]="saving()" (click)="submit()">
-          {{ room() ? 'Save changes' : 'Create room' }}
+          {{ room() ? 'Enregistrer les modifications' : 'Créer la salle' }}
         </app-button>
       </div>
     </app-modal>
@@ -216,7 +216,7 @@ export class RoomFormDialogComponent {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (room) => {
         this.toast.success(
-          existing ? 'Room updated' : 'Room created',
+          existing ? 'Salle modifiée' : 'Salle créée',
           `${room.code} · ${room.name}`,
         );
         this.saved.emit(room);

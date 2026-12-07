@@ -13,7 +13,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Sign in · Smart Campus',
+        title: 'Se connecter · Smart Campus',
         loadComponent: () =>
           import('./features/auth/login-page').then((m) => m.LoginPageComponent),
       },
@@ -27,7 +27,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Overview · Smart Campus',
+        title: 'Vue d’ensemble · Smart Campus',
         loadComponent: () =>
           import('./features/dashboard/dashboard-page').then(
             (m) => m.DashboardPageComponent,
@@ -35,19 +35,19 @@ export const routes: Routes = [
       },
       {
         path: 'rooms',
-        title: 'Rooms · Smart Campus',
+        title: 'Salles · Smart Campus',
         loadComponent: () =>
           import('./features/rooms/rooms-page').then((m) => m.RoomsPageComponent),
       },
       {
         path: 'sensors',
-        title: 'Sensors · Smart Campus',
+        title: 'Capteurs · Smart Campus',
         loadComponent: () =>
           import('./features/sensors/sensors-page').then((m) => m.SensorsPageComponent),
       },
       {
         path: 'measurements',
-        title: 'Measurements · Smart Campus',
+        title: 'Mesures · Smart Campus',
         loadComponent: () =>
           import('./features/measurements/measurements-page').then(
             (m) => m.MeasurementsPageComponent,
@@ -55,13 +55,13 @@ export const routes: Routes = [
       },
       {
         path: 'alerts',
-        title: 'Alerts · Smart Campus',
+        title: 'Alertes · Smart Campus',
         loadComponent: () =>
           import('./features/alerts/alerts-page').then((m) => m.AlertsPageComponent),
       },
       {
         path: 'resources',
-        title: 'Resources · Smart Campus',
+        title: 'Ressources · Smart Campus',
         loadComponent: () =>
           import('./features/resources/resources-page').then(
             (m) => m.ResourcesPageComponent,
@@ -69,7 +69,7 @@ export const routes: Routes = [
       },
       {
         path: 'students',
-        title: 'Students · Smart Campus',
+        title: 'Étudiants · Smart Campus',
         canActivate: [superuserGuard],
         loadComponent: () =>
           import('./features/students/students-page').then(
@@ -78,7 +78,7 @@ export const routes: Routes = [
       },
       {
         path: 'monitoring',
-        title: 'Monitoring · Smart Campus',
+        title: 'Supervision · Smart Campus',
         loadComponent: () =>
           import('./features/monitoring/monitoring-page').then(
             (m) => m.MonitoringPageComponent,
@@ -86,14 +86,14 @@ export const routes: Routes = [
       },
       {
         path: 'simulator',
-        title: 'Simulator Console · Smart Campus',
+        title: 'Console du simulateur · Smart Campus',
         canActivate: [staffGuard],
         loadComponent: () =>
           import('./features/simulator/simulator-page').then((m) => m.SimulatorPageComponent),
       },
       {
         path: 'settings',
-        title: 'Settings · Smart Campus',
+        title: 'Paramètres · Smart Campus',
         loadComponent: () =>
           import('./features/settings/settings-page').then(
             (m) => m.SettingsPageComponent,
@@ -101,7 +101,7 @@ export const routes: Routes = [
       },
       {
         path: '**',
-        title: 'Page not found · Smart Campus',
+        title: 'Page introuvable · Smart Campus',
         loadComponent: () =>
           import('./features/not-found/not-found-page').then(
             (m) => m.NotFoundPageComponent,

@@ -2,14 +2,14 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
 class IsStaff(BasePermission):
-    message = "Staff access is required for this action."
+    message = "Cette action est réservée au personnel."
 
     def has_permission(self, request, view):
         return bool(request.user and request.user.is_authenticated and request.user.is_staff)
 
 
 class IsSuperuser(BasePermission):
-    message = "Superuser access is required for this action."
+    message = "Cette action est réservée aux administrateurs."
 
     def has_permission(self, request, view):
         return bool(request.user and request.user.is_authenticated and request.user.is_superuser)

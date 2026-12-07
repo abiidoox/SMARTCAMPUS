@@ -48,34 +48,34 @@ interface SensorStatus {
   ],
   template: `
     <app-page-header
-      title="Sensors"
-      description="Registered devices, room assignments and the freshness of their telemetry."
+      title="Capteurs"
+      description="Capteurs enregistrés, salles associées et dates des dernières mesures."
     >
       @if (auth.isStaff()) {
         <app-button (click)="openCreate()">
           <app-icon icon name="plus" [size]="16" />
-          Add sensor
+          Ajouter le capteur
         </app-button>
       }
     </app-page-header>
 
-    <section class="card" aria-label="Sensors">
+    <section class="card" aria-label="Capteurs">
       <div class="card-header">
         <div class="grid w-full grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <app-search-input
             class="w-full sm:w-56"
             [value]="list.search()"
             (valueChange)="list.setSearch($event)"
-            placeholder="Search devices…"
-            label="Search sensors"
+            placeholder="Rechercher les appareils…"
+            label="Rechercher les capteurs"
           />
           <select
             class="field-select w-full sm:w-44"
             [value]="roomValue()"
             (change)="onRoomChange($event)"
-            aria-label="Filter by room"
+            aria-label="Filtrer par salle"
           >
-            <option value="">All rooms</option>
+            <option value="">Toutes les salles</option>
             @for (room of lookup.rooms(); track room.id) {
               <option [value]="room.id">{{ room.code }} · {{ room.name }}</option>
             }
@@ -84,9 +84,9 @@ interface SensorStatus {
             class="field-select w-full sm:w-40"
             [value]="typeValue()"
             (change)="onTypeChange($event)"
-            aria-label="Filter by sensor type"
+            aria-label="Filtrer par type de capteur"
           >
-            <option value="">All types</option>
+            <option value="">Tous les types</option>
             @for (option of typeOptions; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
@@ -95,11 +95,11 @@ interface SensorStatus {
             class="field-select w-full sm:w-36"
             [value]="statusValue()"
             (change)="onStatusChange($event)"
-            aria-label="Filter by status"
+            aria-label="Filtrer par état"
           >
-            <option value="">All statuses</option>
-            <option value="true">Active</option>
-            <option value="false">Inactive</option>
+            <option value="">Tous les états</option>
+            <option value="true">Actif</option>
+            <option value="false">Inactif</option>
           </select>
         </div>
         <p class="text-xs text-muted">
@@ -123,17 +123,17 @@ interface SensorStatus {
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="radio"
-          title="No sensors found"
+          title="Aucun capteur"
           [description]="
             hasFilters()
-              ? 'Try adjusting the search or filters.'
-              : 'Register the first device to start collecting telemetry.'
+              ? 'Modifiez la recherche ou les filtres.'
+              : 'Enregistrez un premier capteur pour commencer la collecte.'
           "
         >
           @if (auth.isStaff()) {
             <app-button size="sm" (click)="openCreate()">
               <app-icon icon name="plus" [size]="15" />
-              Add sensor
+              Ajouter le capteur
             </app-button>
           }
         </app-empty-state>
@@ -144,7 +144,7 @@ interface SensorStatus {
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('device_id')">
                   <app-sort-header
-                    label="Device"
+                    label="Appareil"
                     field="device_id"
                     [active]="list.sort() === 'device_id'"
                     [direction]="list.direction()"
@@ -153,7 +153,7 @@ interface SensorStatus {
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('room__code')">
                   <app-sort-header
-                    label="Room"
+                    label="Salle"
                     field="room__code"
                     [active]="list.sort() === 'room__code'"
                     [direction]="list.direction()"
@@ -171,14 +171,14 @@ interface SensorStatus {
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('last_seen_at')">
                   <app-sort-header
-                    label="Last seen"
+                    label="Dernier signal"
                     field="last_seen_at"
                     [active]="list.sort() === 'last_seen_at'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Status</th>
+                <th scope="col">État</th>
                 @if (auth.isStaff()) {
                   <th scope="col" class="text-right">Actions</th>
                 }
@@ -222,8 +222,8 @@ interface SensorStatus {
                           variant="ghost"
                           size="sm"
                           [iconOnly]="true"
-                          ariaLabel="Edit sensor"
-                          title="Edit sensor"
+                          ariaLabel="Modifier le capteur"
+                          title="Modifier le capteur"
                           (click)="openEdit(sensor)"
                         >
                           <app-icon name="pencil" [size]="15" />
@@ -233,8 +233,8 @@ interface SensorStatus {
                             variant="danger-ghost"
                             size="sm"
                             [iconOnly]="true"
-                            ariaLabel="Deactivate sensor"
-                            title="Deactivate sensor"
+                            ariaLabel="Désactiver le capteur"
+                            title="Désactiver le capteur"
                             [loading]="deactivatingId() === sensor.id"
                             (click)="deactivate(sensor)"
                           >
@@ -338,15 +338,15 @@ export class SensorsPageComponent implements OnInit {
 
   protected status(sensor: Sensor): SensorStatus {
     if (!sensor.is_active) {
-      return { label: 'Inactive', tone: 'neutral' };
+      return { label: 'Inactif', tone: 'neutral' };
     }
     if (!sensor.last_seen_at) {
-      return { label: 'No readings', tone: 'neutral' };
+      return { label: 'Aucune mesure', tone: 'neutral' };
     }
     if (isStale(sensor.last_seen_at)) {
       return { label: 'Stale', tone: 'warning' };
     }
-    return { label: 'Active', tone: 'success' };
+    return { label: 'Actif', tone: 'success' };
   }
 
   protected openCreate(): void {
@@ -372,11 +372,11 @@ export class SensorsPageComponent implements OnInit {
 
   protected async deactivate(sensor: Sensor): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Deactivate sensor?',
+      title: 'Désactiver le capteur ?',
       message: `“${sensor.device_id}” will stop reporting new readings.`,
       details:
-        'Existing measurements and alert history are preserved. You can reactivate the device later by editing it.',
-      confirmLabel: 'Deactivate sensor',
+        'Les mesures et l’historique des alertes sont conservés. Vous pourrez réactiver le capteur en modifiant sa fiche.',
+      confirmLabel: 'Désactiver le capteur',
       tone: 'danger',
     });
     if (!confirmed) {
@@ -389,13 +389,13 @@ export class SensorsPageComponent implements OnInit {
       .pipe(finalize(() => this.deactivatingId.set(null)))
       .subscribe({
         next: (updated) => {
-          this.toast.success('Sensor deactivated', updated.device_id);
+          this.toast.success('Capteur désactivé', updated.device_id);
           this.lookup.loadSensors(true);
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not deactivate sensor', apiError.message);
+          this.toast.error('Impossible de désactiver le capteur', apiError.message);
         },
       });
   }

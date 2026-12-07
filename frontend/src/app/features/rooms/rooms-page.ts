@@ -37,36 +37,36 @@ import { RoomFormDialogComponent } from './room-form-dialog';
   ],
   template: `
     <app-page-header
-      title="Rooms"
-      description="Physical campus spaces, their capacity and linked monitoring devices."
+      title="Salles"
+      description="Salles du campus, capacités et capteurs associés."
     >
       @if (auth.isStaff()) {
         <app-button (click)="openCreate()">
           <app-icon icon name="plus" [size]="16" />
-          Add room
+          Ajouter la salle
         </app-button>
       }
     </app-page-header>
 
-    <section class="card" aria-label="Rooms">
+    <section class="card" aria-label="Salles">
       <div class="card-header">
         <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
           <app-search-input
             class="w-full sm:w-64"
             [value]="list.search()"
             (valueChange)="list.setSearch($event)"
-            placeholder="Search rooms…"
-            label="Search rooms"
+            placeholder="Rechercher les salles…"
+            label="Rechercher les salles"
           />
           <select
             class="field-select w-full sm:w-40"
             [value]="statusValue()"
             (change)="onStatusChange($event)"
-            aria-label="Filter by status"
+            aria-label="Filtrer par état"
           >
-            <option value="">All statuses</option>
-            <option value="true">Active</option>
-            <option value="false">Inactive</option>
+            <option value="">Tous les états</option>
+            <option value="true">Actif</option>
+            <option value="false">Inactif</option>
           </select>
         </div>
         <p class="text-xs text-muted">
@@ -90,17 +90,17 @@ import { RoomFormDialogComponent } from './room-form-dialog';
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="door-open"
-          title="No rooms found"
+          title="Aucune salle"
           [description]="
             list.search() || statusValue()
-              ? 'Try adjusting your search or status filter.'
-              : 'Add the first room to start registering sensors and resources.'
+              ? 'Modifiez la recherche ou le filtre d’état.'
+              : 'Ajoutez une salle pour y associer des capteurs et des ressources.'
           "
         >
           @if (auth.isStaff()) {
             <app-button size="sm" (click)="openCreate()">
               <app-icon icon name="plus" [size]="15" />
-              Add room
+              Ajouter la salle
             </app-button>
           }
         </app-empty-state>
@@ -111,7 +111,7 @@ import { RoomFormDialogComponent } from './room-form-dialog';
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('code')">
                   <app-sort-header
-                    label="Room"
+                    label="Salle"
                     field="code"
                     [active]="list.sort() === 'code'"
                     [direction]="list.direction()"
@@ -120,7 +120,7 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('building')">
                   <app-sort-header
-                    label="Building"
+                    label="Bâtiment"
                     field="building"
                     [active]="list.sort() === 'building'"
                     [direction]="list.direction()"
@@ -129,7 +129,7 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('floor')">
                   <app-sort-header
-                    label="Floor"
+                    label="Étage"
                     field="floor"
                     [active]="list.sort() === 'floor'"
                     [direction]="list.direction()"
@@ -138,16 +138,16 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('capacity')">
                   <app-sort-header
-                    label="Capacity"
+                    label="Capacité"
                     field="capacity"
                     [active]="list.sort() === 'capacity'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Sensors</th>
-                <th scope="col">Resources</th>
-                <th scope="col">Status</th>
+                <th scope="col">Capteurs</th>
+                <th scope="col">Ressources</th>
+                <th scope="col">État</th>
                 @if (auth.isStaff()) {
                   <th scope="col" class="text-right">Actions</th>
                 }
@@ -167,7 +167,7 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                   <td class="tabular-nums">{{ room.resource_count }}</td>
                   <td>
                     <app-badge [tone]="room.is_active ? 'success' : 'neutral'" [dot]="true">
-                      {{ room.is_active ? 'Active' : 'Inactive' }}
+                      {{ room.is_active ? 'Actif' : 'Inactif' }}
                     </app-badge>
                   </td>
                   @if (auth.isStaff()) {
@@ -177,8 +177,8 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                           variant="ghost"
                           size="sm"
                           [iconOnly]="true"
-                          ariaLabel="Edit room"
-                          title="Edit room"
+                          ariaLabel="Modifier la salle"
+                          title="Modifier la salle"
                           (click)="openEdit(room)"
                         >
                           <app-icon name="pencil" [size]="15" />
@@ -187,8 +187,8 @@ import { RoomFormDialogComponent } from './room-form-dialog';
                           variant="danger-ghost"
                           size="sm"
                           [iconOnly]="true"
-                          ariaLabel="Delete room"
-                          title="Delete room"
+                          ariaLabel="Supprimer la salle"
+                          title="Supprimer la salle"
                           [loading]="deletingId() === room.id"
                           (click)="remove(room)"
                         >
@@ -280,13 +280,13 @@ export class RoomsPageComponent implements OnInit {
 
   protected async remove(room: Room): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Delete room?',
+      title: 'Supprimer la salle ?',
       message: `“${room.code} · ${room.name}” will be permanently removed.`,
       details:
         room.sensor_count > 0
-          ? 'This room has linked sensors and cannot be deleted until they are reassigned.'
+          ? 'Réaffectez les capteurs liés à cette salle avant de la supprimer.'
           : undefined,
-      confirmLabel: 'Delete room',
+      confirmLabel: 'Supprimer la salle',
       tone: 'danger',
     });
     if (!confirmed) {
@@ -299,12 +299,12 @@ export class RoomsPageComponent implements OnInit {
       .pipe(finalize(() => this.deletingId.set(null)))
       .subscribe({
         next: () => {
-          this.toast.success('Room deleted', `${room.code} · ${room.name}`);
+          this.toast.success('Salle supprimée', `${room.code} · ${room.name}`);
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not delete room', apiError.message);
+          this.toast.error('Impossible de supprimer la salle', apiError.message);
         },
       });
   }

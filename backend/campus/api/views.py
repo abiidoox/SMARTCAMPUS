@@ -219,8 +219,8 @@ class RoomViewSet(viewsets.ModelViewSet):
             instance.delete()
         except ProtectedError as exc:
             raise ProtectedConflict(
-                "This room cannot be deleted while sensors are linked to it. "
-                "Deactivate or reassign its sensors first."
+                "Cette salle ne peut pas être supprimée tant que des capteurs y sont associés. "
+                "Désactivez ou réaffectez ses capteurs au préalable."
             ) from exc
 
 
@@ -306,7 +306,7 @@ class AlertViewSet(viewsets.ReadOnlyModelViewSet):
             )
             self.check_object_permissions(request, alert)
             if alert.status != Alert.Status.OPEN:
-                raise Conflict("Only open alerts can be acknowledged.")
+                raise Conflict("Seules les alertes ouvertes peuvent être acquittées.")
             alert.status = Alert.Status.ACKNOWLEDGED
             alert.acknowledged_at = timezone.now()
             alert.save(update_fields=["status", "acknowledged_at"])

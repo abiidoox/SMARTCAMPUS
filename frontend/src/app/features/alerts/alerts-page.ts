@@ -45,32 +45,32 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
   ],
   template: `
     <app-page-header
-      title="Alerts"
-      description="Active and historical alert episodes evaluated from real telemetry."
+      title="Alertes"
+      description="Alertes actives et historiques issues des mesures collectées."
     >
       <app-button variant="outline" [loading]="list.loading()" (click)="list.load()">
         <app-icon icon name="refresh-cw" [size]="16" />
-        Refresh
+        Actualiser
       </app-button>
     </app-page-header>
 
-    <section class="card" aria-label="Alerts">
+    <section class="card" aria-label="Alertes">
       <div class="card-header">
         <div class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 xl:flex xl:flex-wrap xl:items-center">
           <app-search-input
             class="w-full xl:w-56"
             [value]="list.search()"
             (valueChange)="list.setSearch($event)"
-            placeholder="Search alerts…"
-            label="Search alerts"
+            placeholder="Rechercher les alertes…"
+            label="Rechercher les alertes"
           />
           <select
             class="field-select w-full xl:w-40"
             [value]="statusValue()"
             (change)="onStatusChange($event)"
-            aria-label="Filter by status"
+            aria-label="Filtrer par état"
           >
-            <option value="">All statuses</option>
+            <option value="">Tous les états</option>
             @for (option of statusOptions; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
@@ -79,9 +79,9 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="field-select w-full xl:w-40"
             [value]="severityValue()"
             (change)="onSeverityChange($event)"
-            aria-label="Filter by severity"
+            aria-label="Filtrer par gravité"
           >
-            <option value="">All severities</option>
+            <option value="">Toutes les gravités</option>
             @for (option of severityOptions; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
@@ -90,9 +90,9 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="field-select w-full xl:w-40"
             [value]="typeValue()"
             (change)="onTypeChange($event)"
-            aria-label="Filter by sensor type"
+            aria-label="Filtrer par type de capteur"
           >
-            <option value="">All types</option>
+            <option value="">Tous les types</option>
             @for (option of typeOptions; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
@@ -101,9 +101,9 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="field-select w-full xl:w-44"
             [value]="roomValue()"
             (change)="onRoomChange($event)"
-            aria-label="Filter by room"
+            aria-label="Filtrer par salle"
           >
-            <option value="">All rooms</option>
+            <option value="">Toutes les salles</option>
             @for (room of lookup.rooms(); track room.id) {
               <option [value]="room.id">{{ room.code }} · {{ room.name }}</option>
             }
@@ -130,16 +130,16 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="bell"
-          title="No alerts found"
+          title="Aucune alerte"
           [description]="
             hasFilters()
-              ? 'Try adjusting the search or filters.'
+              ? 'Modifiez la recherche ou les filtres.'
               : 'Alerts are created only when an active rule detects an abnormal reading.'
           "
         >
           @if (hasFilters()) {
             <app-button variant="outline" size="sm" (click)="resetFilters()">
-              Clear filters
+              Effacer les filtres
             </app-button>
           }
         </app-empty-state>
@@ -150,19 +150,19 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('severity')">
                   <app-sort-header
-                    label="Severity"
+                    label="Gravité"
                     field="severity"
                     [active]="list.sort() === 'severity'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Alert</th>
-                <th scope="col">Sensor</th>
-                <th scope="col">Room</th>
+                <th scope="col">Alerte</th>
+                <th scope="col">Capteur</th>
+                <th scope="col">Salle</th>
                 <th scope="col" [attr.aria-sort]="ariaSort('created_at')">
                   <app-sort-header
-                    label="Created"
+                    label="Créée le"
                     field="created_at"
                     [active]="list.sort() === 'created_at'"
                     [direction]="list.direction()"
@@ -171,14 +171,14 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('status')">
                   <app-sort-header
-                    label="Status"
+                    label="État"
                     field="status"
                     [active]="list.sort() === 'status'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Acknowledged</th>
+                <th scope="col">Acquittée</th>
                 @if (auth.isStaff()) {
                   <th scope="col" class="text-right">Action</th>
                 }
@@ -339,10 +339,10 @@ export class AlertsPageComponent implements OnInit {
 
   protected async acknowledge(alert: Alert): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Acknowledge alert?',
-      message: 'This marks the episode as acknowledged and records who reviewed it.',
+      title: 'Acquitter l’alerte ?',
+      message: 'L’alerte sera marquée comme acquittée.',
       details: alert.message,
-      confirmLabel: 'Acknowledge alert',
+      confirmLabel: 'Acquitter l’alerte',
       tone: 'primary',
     });
     if (!confirmed) {
@@ -355,13 +355,13 @@ export class AlertsPageComponent implements OnInit {
       .pipe(finalize(() => this.acknowledgingId.set(null)))
       .subscribe({
         next: () => {
-          this.toast.success('Alert acknowledged', alert.sensor_detail.device_id);
+          this.toast.success('Alerte acquittée', alert.sensor_detail.device_id);
           this.notifications.refresh();
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not acknowledge alert', apiError.message);
+          this.toast.error('Impossible d’acquitter l’alerte', apiError.message);
           void this.list.load();
         },
       });

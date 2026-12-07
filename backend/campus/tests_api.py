@@ -65,7 +65,7 @@ class ApiAuthenticationTests(APITestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(response.json()["error"]["code"], "invalid_credentials")
-        self.assertEqual(response.json()["error"]["message"], "Invalid username or password.")
+        self.assertEqual(response.json()["error"]["message"], "Identifiant ou mot de passe incorrect.")
 
 
 class ApiPermissionTests(APITestCase):
@@ -322,9 +322,10 @@ class ApiWorkflowTests(APITestCase):
         self.assertEqual(monitoring.status_code, 200)
         self.assertIn("grafana_url", monitoring.json())
 
-    def test_openapi_schema_and_docs_are_available(self):
-        self.assertEqual(self.client.get(reverse("api-schema")).status_code, 200)
-        self.assertEqual(self.client.get(reverse("api-docs")).status_code, 200)
+    def test_disabled_interfaces_return_404(self):
+        self.client.force_login(self.staff)
+        for path in ("/api/schema/", "/api/docs/", "/api/redoc/", "/admin/", "/admin/login/"):
+            self.assertEqual(self.client.get(path).status_code, 404)
 
 
 class ServiceStatusTests(APITestCase):

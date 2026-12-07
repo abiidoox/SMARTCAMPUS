@@ -28,7 +28,7 @@ def _is_abnormal(rule, sensor, measurement):
     if rule.condition_type == AlertRule.ConditionType.ROOM_CAPACITY:
         return value > sensor.room.capacity, f"{sensor.device_id}: occupancy {value}; capacity {sensor.room.capacity}."
     if rule.min_value is not None and value < rule.min_value:
-        return True, f"{sensor.device_id}: value {value} is below {rule.min_value}."
+        return True, f"{sensor.device_id} : la valeur {value} est inférieure au seuil de {rule.min_value}."
     if rule.max_value is not None and value > rule.max_value:
-        return True, f"{sensor.device_id}: value {value} exceeds {rule.max_value}."
+        return True, f"{sensor.device_id} : la valeur {value} dépasse le seuil de {rule.max_value}."
     return False, ""

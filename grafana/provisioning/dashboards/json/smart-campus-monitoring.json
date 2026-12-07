@@ -32,7 +32,7 @@
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations & Alerts",
+          "name": "Annotations et alertes",
           "query": {
             "datasource": {
               "name": "-- Grafana --"
@@ -64,7 +64,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 28 THEN m.value END AS \"Normal temperature\", CASE WHEN m.value > 28 THEN m.value END AS \"High temperature\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'TEMPERATURE' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 28 THEN m.value END AS \"Température normale\", CASE WHEN m.value > 28 THEN m.value END AS \"Température élevée\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'TEMPERATURE' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -79,7 +79,7 @@
           "description": "",
           "id": 1,
           "links": [],
-          "title": "Temperature — Computer Lab",
+          "title": "Température",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
@@ -140,11 +140,11 @@
                 },
                 "overrides": [
                   {
-                    "matcher": { "id": "byName", "options": "Normal temperature" },
+                    "matcher": { "id": "byName", "options": "Température normale" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
                   },
                   {
-                    "matcher": { "id": "byName", "options": "High temperature" },
+                    "matcher": { "id": "byName", "options": "Température élevée" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
                   }
                 ]
@@ -187,7 +187,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 70 THEN m.value END AS \"Normal humidity\", CASE WHEN m.value > 70 THEN m.value END AS \"High humidity\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'HUMIDITY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= 70 THEN m.value END AS \"Humidité normale\", CASE WHEN m.value > 70 THEN m.value END AS \"Humidité élevée\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id WHERE s.sensor_type = 'HUMIDITY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -202,7 +202,7 @@
           "description": "",
           "id": 2,
           "links": [],
-          "title": "Humidity — Computer Lab",
+          "title": "Humidité",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
@@ -263,11 +263,11 @@
                 },
                 "overrides": [
                   {
-                    "matcher": { "id": "byName", "options": "Normal humidity" },
+                    "matcher": { "id": "byName", "options": "Humidité normale" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
                   },
                   {
-                    "matcher": { "id": "byName", "options": "High humidity" },
+                    "matcher": { "id": "byName", "options": "Humidité élevée" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
                   }
                 ]
@@ -310,7 +310,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "format": "time_series",
-                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= r.capacity THEN m.value END AS \"Within room capacity\", CASE WHEN m.value > r.capacity THEN m.value END AS \"Over room capacity\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id JOIN campus_room r ON r.id = s.room_id WHERE s.sensor_type = 'OCCUPANCY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
+                        "rawSql": "SELECT m.recorded_at AS time, CASE WHEN m.value <= r.capacity THEN m.value END AS \"Dans la capacité de la salle\", CASE WHEN m.value > r.capacity THEN m.value END AS \"Au-delà de la capacité\" FROM campus_measurement m JOIN campus_sensor s ON s.id = m.sensor_id JOIN campus_room r ON r.id = s.room_id WHERE s.sensor_type = 'OCCUPANCY' AND $__timeFilter(m.recorded_at) ORDER BY 1"
                       },
                       "version": "v0"
                     },
@@ -325,7 +325,7 @@
           "description": "",
           "id": 3,
           "links": [],
-          "title": "Occupancy trend",
+          "title": "Évolution de l’occupation",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
@@ -386,11 +386,11 @@
                 },
                 "overrides": [
                   {
-                    "matcher": { "id": "byName", "options": "Within room capacity" },
+                    "matcher": { "id": "byName", "options": "Dans la capacité de la salle" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }]
                   },
                   {
-                    "matcher": { "id": "byName", "options": "Over room capacity" },
+                    "matcher": { "id": "byName", "options": "Au-delà de la capacité" },
                     "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
                   }
                 ]
@@ -448,7 +448,7 @@
           "description": "",
           "id": 4,
           "links": [],
-          "title": "Open and acknowledged alerts",
+          "title": "Alertes ouvertes et acquittées",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -524,7 +524,7 @@
           "description": "",
           "id": 5,
           "links": [],
-          "title": "Total alert history",
+          "title": "Nombre total d’alertes",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -600,7 +600,7 @@
           "description": "",
           "id": 6,
           "links": [],
-          "title": "Recent alert queue",
+          "title": "Alertes récentes",
           "vizConfig": {
             "group": "table",
             "kind": "VizConfig",
@@ -752,7 +752,7 @@
       "timezone": "browser",
       "to": "now"
     },
-    "title": "Campus Operations Control Room",
+    "title": "Centre de supervision du campus",
     "variables": []
   }
 }

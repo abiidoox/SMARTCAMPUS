@@ -10,7 +10,7 @@ def csrf_failure(request, reason=""):
             {
                 "error": {
                     "code": "csrf_failed",
-                    "message": "CSRF verification failed. Refresh the page and try again.",
+                    "message": "La vérification CSRF a échoué. Actualisez la page et réessayez.",
                 }
             },
             status=403,

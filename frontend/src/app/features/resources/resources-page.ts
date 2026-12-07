@@ -40,33 +40,33 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
   ],
   template: `
     <app-page-header
-      title="Resources"
-      description="Books, equipment and digital learning resources available across campus."
+      title="Ressources"
+      description="Livres, équipements et ressources numériques disponibles sur le campus."
     >
       @if (auth.isStaff()) {
         <app-button (click)="openCreate()">
           <app-icon icon name="plus" [size]="16" />
-          Add resource
+          Ajouter la ressource
         </app-button>
       }
     </app-page-header>
 
-    <section aria-label="Resource directory">
+    <section aria-label="Catalogue des ressources">
       <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <app-search-input
           class="w-full sm:w-64"
           [value]="list.search()"
           (valueChange)="list.setSearch($event)"
-          placeholder="Search resources…"
-          label="Search resources"
+          placeholder="Rechercher les ressources…"
+          label="Rechercher les ressources"
         />
         <select
           class="field-select w-full sm:w-44"
           [value]="categoryValue()"
           (change)="onCategoryChange($event)"
-          aria-label="Filter by category"
+          aria-label="Filtrer par catégorie"
         >
-          <option value="">All categories</option>
+          <option value="">Toutes les catégories</option>
           @for (option of categoryOptions; track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
           }
@@ -75,23 +75,23 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
           class="field-select w-full sm:w-40"
           [value]="availabilityValue()"
           (change)="onAvailabilityChange($event)"
-          aria-label="Filter by availability"
+          aria-label="Filtrer par disponibilité"
         >
-          <option value="">All availability</option>
-          <option value="true">Available</option>
-          <option value="false">Unavailable</option>
+          <option value="">Toutes les disponibilités</option>
+          <option value="true">Disponible</option>
+          <option value="false">Indisponible</option>
         </select>
         <select
           class="field-select w-full sm:ml-auto sm:w-44"
           [value]="sortValue()"
           (change)="onSortChange($event)"
-          aria-label="Sort resources"
+          aria-label="Trier les ressources"
         >
-          <option value="title:asc">Title A–Z</option>
-          <option value="title:desc">Title Z–A</option>
-          <option value="category:asc">Category</option>
-          <option value="is_available:desc">Available first</option>
-          <option value="room__code:asc">Room</option>
+          <option value="title:asc">Titre de A à Z</option>
+          <option value="title:desc">Titre de Z à A</option>
+          <option value="category:asc">Catégorie</option>
+          <option value="is_available:desc">Disponibles en premier</option>
+          <option value="room__code:asc">Salle</option>
         </select>
       </div>
 
@@ -118,21 +118,21 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
         <div class="card">
           <app-empty-state
             icon="book-open"
-            title="No resources found"
+            title="Aucune ressource"
             [description]="
               hasFilters()
-                ? 'Try adjusting the search, category or availability filter.'
-                : 'Add the first book, equipment or digital resource to the directory.'
+                ? 'Modifiez la recherche ou les filtres de catégorie et de disponibilité.'
+                : 'Ajoutez une première ressource au catalogue.'
             "
           >
             @if (hasFilters()) {
               <app-button variant="outline" size="sm" (click)="resetFilters()">
-                Clear filters
+                Effacer les filtres
               </app-button>
             } @else if (auth.isStaff()) {
               <app-button size="sm" (click)="openCreate()">
                 <app-icon icon name="plus" [size]="15" />
-                Add resource
+                Ajouter la ressource
               </app-button>
             }
           </app-empty-state>
@@ -155,18 +155,18 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
 
               <h3 class="mt-3 text-sm font-semibold text-ink">{{ resource.title }}</h3>
               <p class="mt-1 line-clamp-3 text-sm leading-6 text-muted">
-                {{ resource.description || 'No description provided.' }}
+                {{ resource.description || 'Aucune description renseignée.' }}
               </p>
 
               <dl class="mt-4 space-y-1.5 text-xs">
                 <div class="flex gap-2">
-                  <dt class="w-16 shrink-0 text-faint">Location</dt>
+                  <dt class="w-16 shrink-0 text-faint">Emplacement</dt>
                   <dd class="min-w-0 truncate text-ink-soft">
                     {{ resource.location || '—' }}
                   </dd>
                 </div>
                 <div class="flex gap-2">
-                  <dt class="w-16 shrink-0 text-faint">Room</dt>
+                  <dt class="w-16 shrink-0 text-faint">Salle</dt>
                   <dd class="min-w-0 truncate text-ink-soft">
                     {{
                       resource.room_detail
@@ -181,7 +181,7 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
                 class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-4"
               >
                 <app-badge [tone]="resource.is_available ? 'success' : 'neutral'" [dot]="true">
-                  {{ resource.is_available ? 'Available' : 'Unavailable' }}
+                  {{ resource.is_available ? 'Disponible' : 'Indisponible' }}
                 </app-badge>
 
                 <div class="flex items-center gap-1">
@@ -192,8 +192,8 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
                       variant="ghost"
                       size="sm"
                       [iconOnly]="true"
-                      ariaLabel="Open resource link"
-                      title="Open resource link"
+                      ariaLabel="Ouvrir le lien de la ressource"
+                      title="Ouvrir le lien de la ressource"
                     >
                       <app-icon name="external-link" [size]="15" />
                     </app-button-link>
@@ -203,8 +203,8 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
                       variant="ghost"
                       size="sm"
                       [iconOnly]="true"
-                      ariaLabel="Edit resource"
-                      title="Edit resource"
+                      ariaLabel="Modifier la ressource"
+                      title="Modifier la ressource"
                       (click)="openEdit(resource)"
                     >
                       <app-icon name="pencil" [size]="15" />
@@ -213,8 +213,8 @@ import { ResourceFormDialogComponent } from './resource-form-dialog';
                       variant="danger-ghost"
                       size="sm"
                       [iconOnly]="true"
-                      ariaLabel="Delete resource"
-                      title="Delete resource"
+                      ariaLabel="Supprimer la ressource"
+                      title="Supprimer la ressource"
                       [loading]="deletingId() === resource.id"
                       (click)="remove(resource)"
                     >
@@ -355,9 +355,9 @@ export class ResourcesPageComponent implements OnInit {
 
   protected async remove(resource: EducationalResource): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Delete resource?',
+      title: 'Supprimer la ressource ?',
       message: `“${resource.title}” will be permanently removed from the directory.`,
-      confirmLabel: 'Delete resource',
+      confirmLabel: 'Supprimer la ressource',
       tone: 'danger',
     });
     if (!confirmed) {
@@ -370,12 +370,12 @@ export class ResourcesPageComponent implements OnInit {
       .pipe(finalize(() => this.deletingId.set(null)))
       .subscribe({
         next: () => {
-          this.toast.success('Resource deleted', resource.title);
+          this.toast.success('Ressource supprimée', resource.title);
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not delete resource', apiError.message);
+          this.toast.error('Impossible de supprimer la ressource', apiError.message);
         },
       });
   }

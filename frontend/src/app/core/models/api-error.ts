@@ -3,17 +3,17 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ApiErrorEnvelope } from './api.model';
 
 const DEFAULT_MESSAGES: Record<number, string> = {
-  0: 'Unable to reach the server. Check your connection and try again.',
-  400: 'Please correct the highlighted fields.',
-  401: 'Your session has expired. Please sign in again.',
-  403: 'You do not have permission to perform this action.',
-  404: 'The requested resource was not found.',
-  405: 'This action is not supported.',
-  409: 'The request conflicts with the current state of the resource.',
-  429: 'Too many requests. Please wait a moment and try again.',
-  500: 'The server encountered an unexpected error.',
-  502: 'The server is temporarily unavailable.',
-  503: 'The service is temporarily unavailable.',
+  0: 'Serveur inaccessible. Vérifiez votre connexion et réessayez.',
+  400: 'Corrigez les champs signalés.',
+  401: 'Votre session a expiré. Reconnectez-vous.',
+  403: 'Vous n’avez pas l’autorisation d’effectuer cette action.',
+  404: 'La ressource demandée est introuvable.',
+  405: 'Cette action n’est pas prise en charge.',
+  409: 'La demande est incompatible avec l’état actuel de la ressource.',
+  429: 'Trop de demandes. Patientez un instant et réessayez.',
+  500: 'Le serveur a rencontré une erreur inattendue.',
+  502: 'Le serveur est temporairement indisponible.',
+  503: 'Le service est temporairement indisponible.',
 };
 
 export class ApiError extends Error {
@@ -57,7 +57,7 @@ export class ApiError extends Error {
       return new ApiError(0, 'client_error', error.message);
     }
 
-    return new ApiError(0, 'unknown_error', 'An unexpected error occurred.');
+    return new ApiError(0, 'unknown_error', 'Une erreur inattendue est survenue.');
   }
 
   get fieldMessages(): Record<string, string> {
@@ -90,11 +90,11 @@ export class ApiError extends Error {
 
   private firstMessage(value: unknown): string {
     if (Array.isArray(value)) {
-      return value.length ? String(value[0]) : 'Invalid value.';
+      return value.length ? String(value[0]) : 'Valeur non valide.';
     }
     if (typeof value === 'string') {
       return value;
     }
-    return 'Invalid value.';
+    return 'Valeur non valide.';
   }
 }

@@ -24,8 +24,8 @@ const SEVERITY_DOTS: Record<AlertSeverity, string> = {
         class="relative flex size-9 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-line/50 hover:text-ink"
         [attr.aria-label]="
           notifications.activeCount() > 0
-            ? 'Active alerts, ' + notifications.activeCount() + ' active'
-            : 'Active alerts'
+            ? 'Alertes actives : ' + notifications.activeCount() + ' active'
+            : 'Alertes actives'
         "
       >
         <app-icon name="bell" [size]="18" />
@@ -41,13 +41,13 @@ const SEVERITY_DOTS: Record<AlertSeverity, string> = {
       <div class="w-[calc(100vw-2rem)] max-w-sm">
         <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <div>
-            <p class="text-sm font-semibold text-ink">Active alerts</p>
-            <p class="text-[11px] text-muted">Open and acknowledged episodes</p>
+            <p class="text-sm font-semibold text-ink">Alertes actives</p>
+            <p class="text-[11px] text-muted">Alertes ouvertes et acquittées</p>
           </div>
           <button
             type="button"
             class="flex size-7 items-center justify-center rounded-md text-faint transition-colors hover:bg-line/50 hover:text-ink"
-            aria-label="Refresh alerts"
+            aria-label="Actualiser les alertes"
             (click)="notifications.refresh()"
           >
             <app-icon
@@ -60,7 +60,7 @@ const SEVERITY_DOTS: Record<AlertSeverity, string> = {
 
         @if (notifications.error()) {
           <p class="px-4 py-6 text-center text-xs text-muted">
-            Alerts could not be refreshed. Try again shortly.
+            Impossible d’actualiser les alertes. Réessayez dans un instant.
           </p>
         } @else if (notifications.loading() && notifications.latest().length === 0) {
           <div class="space-y-3 px-4 py-4">
@@ -81,8 +81,8 @@ const SEVERITY_DOTS: Record<AlertSeverity, string> = {
             >
               <app-icon name="check-circle" [size]="18" />
             </span>
-            <p class="text-sm font-medium text-ink">No active alerts</p>
-            <p class="mt-0.5 text-xs text-muted">Every monitored condition is normal.</p>
+            <p class="text-sm font-medium text-ink">Aucune alerte active</p>
+            <p class="mt-0.5 text-xs text-muted">Les conditions surveillées sont normales.</p>
           </div>
         } @else {
           <ul class="max-h-80 divide-y divide-line overflow-y-auto">
@@ -113,7 +113,7 @@ const SEVERITY_DOTS: Record<AlertSeverity, string> = {
 
         <div class="border-t border-line p-1.5">
           <a routerLink="/alerts" class="menu-item justify-center text-xs font-medium">
-            View all alerts
+            Voir toutes les alertes
             <app-icon name="arrow-right" [size]="13" />
           </a>
         </div>

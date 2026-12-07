@@ -41,11 +41,11 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
   template: `
     <app-modal
       [open]="open()"
-      [title]="rule() ? 'Edit alert rule' : 'Add alert rule'"
+      [title]="rule() ? 'Modifier la règle d’alerte' : 'Ajouter la règle d’alerte'"
       [description]="
         rule()
-          ? 'Update the condition evaluated against incoming readings.'
-          : 'Define a condition that raises alerts from matching sensor readings.'
+          ? 'Modifiez la condition évaluée à la réception des mesures.'
+          : 'Définissez la condition qui déclenche une alerte.'
       "
       size="lg"
       (closed)="closed.emit()"
@@ -56,7 +56,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         }
 
         <app-field
-          label="Rule name"
+          label="Nom de la règle"
           forId="rule-name"
           [required]="true"
           [error]="error('name')"
@@ -66,14 +66,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             type="text"
             class="field-input"
             formControlName="name"
-            placeholder="e.g. Temperature above 28 °C"
+            placeholder="p. ex. Temperature above 28 °C"
             autocomplete="off"
           />
         </app-field>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Sensor type"
+            label="Type de capteur"
             forId="rule-sensor-type"
             [required]="true"
             [error]="error('sensor_type')"
@@ -111,9 +111,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         @if (condition() === 'THRESHOLD') {
           <div class="grid gap-4 sm:grid-cols-2">
             <app-field
-              label="Minimum value"
+              label="Valeur minimale"
               forId="rule-min"
-              hint="Leave empty for no lower bound."
+              hint="Laissez vide pour ne fixer aucune limite inférieure."
               [error]="error('min_value')"
             >
               <input
@@ -126,9 +126,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             </app-field>
 
             <app-field
-              label="Maximum value"
+              label="Valeur maximale"
               forId="rule-max"
-              hint="Leave empty for no upper bound."
+              hint="Laissez vide pour ne fixer aucune limite supérieure."
               [error]="error('max_value')"
             >
               <input
@@ -141,14 +141,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             </app-field>
           </div>
         } @else {
-          <app-inline-alert tone="info" title="Capacity condition">
-            Occupancy readings are compared with the capacity of the room assigned to
-            the sensor. No numeric threshold is required.
+          <app-inline-alert tone="info" title="Condition de capacité">
+            Les mesures d’occupation sont comparées à la capacité de la salle associée
+            au capteur. No numeric threshold is required.
           </app-inline-alert>
         }
 
         <app-field
-          label="Severity"
+          label="Gravité"
           forId="rule-severity"
           [required]="true"
           [error]="error('severity')"
@@ -161,14 +161,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         </app-field>
 
         <app-toggle formControlName="is_active">
-          Rule is active and evaluated for new readings
+          La règle est active et s’applique aux nouvelles mesures
         </app-toggle>
       </form>
 
       <div footer class="flex w-full items-center justify-end gap-2">
-        <app-button variant="outline" (click)="closed.emit()">Cancel</app-button>
+        <app-button variant="outline" (click)="closed.emit()">Annuler</app-button>
         <app-button [loading]="saving()" (click)="submit()">
-          {{ rule() ? 'Save changes' : 'Create rule' }}
+          {{ rule() ? 'Enregistrer les modifications' : 'Créer la règle' }}
         </app-button>
       </div>
     </app-modal>
@@ -259,16 +259,16 @@ export class AlertRuleFormDialogComponent {
 
     if (raw.condition_type === 'ROOM_CAPACITY') {
       if (raw.sensor_type !== 'OCCUPANCY') {
-        this.formError.set('Capacity rules apply only to occupancy sensors.');
+        this.formError.set('Les règles de capacité s’appliquent uniquement aux capteurs d’occupation.');
         return;
       }
     } else {
       if (min === null && max === null) {
-        this.formError.set('Provide a minimum or maximum threshold.');
+        this.formError.set('Indiquez un seuil minimal ou maximal.');
         return;
       }
       if (min !== null && max !== null && min > max) {
-        this.formError.set('The minimum threshold must not exceed the maximum.');
+        this.formError.set('Le seuil minimal ne doit pas dépasser le seuil maximal.');
         return;
       }
     }
@@ -292,7 +292,7 @@ export class AlertRuleFormDialogComponent {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (rule) => {
         this.toast.success(
-          existing ? 'Alert rule updated' : 'Alert rule created',
+          existing ? 'Règle d’alerte modifiée' : 'Règle d’alerte créée',
           rule.name,
         );
         this.saved.emit(rule);

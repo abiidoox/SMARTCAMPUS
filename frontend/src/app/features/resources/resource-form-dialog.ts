@@ -36,11 +36,11 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
   template: `
     <app-modal
       [open]="open()"
-      [title]="resource() ? 'Edit resource' : 'Add resource'"
+      [title]="resource() ? 'Modifier la ressource' : 'Ajouter la ressource'"
       [description]="
         resource()
-          ? 'Update the resource details and availability.'
-          : 'Add a book, equipment or digital resource to the campus directory.'
+          ? 'Modifiez les informations et la disponibilité de la ressource.'
+          : 'Ajoutez un livre, un équipement ou une ressource numérique au catalogue.'
       "
       size="lg"
       (closed)="closed.emit()"
@@ -51,7 +51,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         }
 
         <app-field
-          label="Title"
+          label="Titre"
           forId="resource-title"
           [required]="true"
           [error]="error('title')"
@@ -61,14 +61,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             type="text"
             class="field-input"
             formControlName="title"
-            placeholder="e.g. Introduction to Algorithms"
+            placeholder="p. ex. Introduction aux algorithmes"
             autocomplete="off"
           />
         </app-field>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Category"
+            label="Catégorie"
             forId="resource-category"
             [required]="true"
             [error]="error('category')"
@@ -80,9 +80,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             </select>
           </app-field>
 
-          <app-field label="Room" forId="resource-room" [error]="error('room')">
+          <app-field label="Salle" forId="resource-room" [error]="error('room')">
             <select id="resource-room" class="field-select" formControlName="room">
-              <option [ngValue]="null">No room assigned</option>
+              <option [ngValue]="null">Aucune salle attribuée</option>
               @for (room of lookup.rooms(); track room.id) {
                 <option [ngValue]="room.id">{{ room.code }} · {{ room.name }}</option>
               }
@@ -91,9 +91,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         </div>
 
         <app-field
-          label="Location"
+          label="Emplacement"
           forId="resource-location"
-          hint="Shelf, cabinet or physical access point."
+          hint="Rayon, armoire ou point d’accès physique."
           [error]="error('location')"
         >
           <input
@@ -101,15 +101,15 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             type="text"
             class="field-input"
             formControlName="location"
-            placeholder="e.g. Library · Shelf B2"
+            placeholder="p. ex. Bibliothèque · Rayon B2"
             autocomplete="off"
           />
         </app-field>
 
         <app-field
-          label="Resource URL"
+          label="URL de la ressource"
           forId="resource-url"
-          hint="Optional link to a digital resource or catalogue entry."
+          hint="Lien facultatif vers une ressource numérique ou une fiche du catalogue."
           [error]="error('url')"
         >
           <input
@@ -132,19 +132,19 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             class="field-textarea"
             formControlName="description"
             rows="3"
-            placeholder="What is this resource used for?"
+            placeholder="À quoi sert cette ressource ?"
           ></textarea>
         </app-field>
 
         <app-toggle formControlName="is_available">
-          Resource is available for campus use
+          La ressource est disponible sur le campus
         </app-toggle>
       </form>
 
       <div footer class="flex w-full items-center justify-end gap-2">
-        <app-button variant="outline" (click)="closed.emit()">Cancel</app-button>
+        <app-button variant="outline" (click)="closed.emit()">Annuler</app-button>
         <app-button [loading]="saving()" (click)="submit()">
-          {{ resource() ? 'Save changes' : 'Create resource' }}
+          {{ resource() ? 'Enregistrer les modifications' : 'Créer la ressource' }}
         </app-button>
       </div>
     </app-modal>
@@ -233,7 +233,7 @@ export class ResourceFormDialogComponent {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (resource) => {
         this.toast.success(
-          existing ? 'Resource updated' : 'Resource created',
+          existing ? 'Ressource modifiée' : 'Ressource créée',
           resource.title,
         );
         this.saved.emit(resource);

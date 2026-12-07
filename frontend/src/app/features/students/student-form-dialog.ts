@@ -30,11 +30,11 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
   template: `
     <app-modal
       [open]="open()"
-      [title]="student() ? 'Edit student' : 'Add student'"
+      [title]="student() ? 'Modifier l’étudiant' : 'Ajouter l’étudiant'"
       [description]="
         student()
-          ? 'Update the student record and account status.'
-          : 'Register a student in the campus directory.'
+          ? 'Modifiez la fiche et l’état du compte de l’étudiant.'
+          : 'Inscrivez un étudiant dans l’annuaire du campus.'
       "
       (closed)="closed.emit()"
     >
@@ -44,7 +44,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         }
 
         <app-field
-          label="Student number"
+          label="Matricule"
           forId="student-number"
           [required]="true"
           [error]="error('student_number')"
@@ -54,7 +54,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
             type="text"
             class="field-input"
             formControlName="student_number"
-            placeholder="e.g. S-2026-001"
+            placeholder="p. ex. S-2026-001"
             autocomplete="off"
             spellcheck="false"
           />
@@ -62,7 +62,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="First name"
+            label="Prénom"
             forId="student-first-name"
             [required]="true"
             [error]="error('first_name')"
@@ -77,7 +77,7 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
           </app-field>
 
           <app-field
-            label="Last name"
+            label="Nom"
             forId="student-last-name"
             [required]="true"
             [error]="error('last_name')"
@@ -93,9 +93,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         </div>
 
         <app-field
-          label="Email"
+          label="Courriel"
           forId="student-email"
-          hint="Optional campus email address."
+          hint="Adresse électronique du campus facultative."
           [error]="error('email')"
         >
           <input
@@ -109,14 +109,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         </app-field>
 
         <app-toggle formControlName="is_active">
-          Student record is active
+          La fiche de l’étudiant est active
         </app-toggle>
       </form>
 
       <div footer class="flex w-full items-center justify-end gap-2">
-        <app-button variant="outline" (click)="closed.emit()">Cancel</app-button>
+        <app-button variant="outline" (click)="closed.emit()">Annuler</app-button>
         <app-button [loading]="saving()" (click)="submit()">
-          {{ student() ? 'Save changes' : 'Create student' }}
+          {{ student() ? 'Enregistrer les modifications' : 'Créer l’étudiant' }}
         </app-button>
       </div>
     </app-modal>
@@ -195,7 +195,7 @@ export class StudentFormDialogComponent {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (student) => {
         this.toast.success(
-          existing ? 'Student updated' : 'Student created',
+          existing ? 'Étudiant modifié' : 'Étudiant créé',
           `${student.full_name} · ${student.student_number}`,
         );
         this.saved.emit(student);

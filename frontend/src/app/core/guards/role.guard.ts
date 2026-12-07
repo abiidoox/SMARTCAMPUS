@@ -12,7 +12,7 @@ export const staffGuard: CanActivateFn = () => {
   if (auth.isStaff()) {
     return true;
   }
-  toast.error('Access denied', 'Staff access is required for this page.');
+  toast.error('Accès refusé', 'Cette page est réservée au personnel.');
   return router.createUrlTree(['/']);
 };
 
@@ -24,6 +24,6 @@ export const superuserGuard: CanActivateFn = () => {
   if (auth.isSuperuser()) {
     return true;
   }
-  toast.error('Access denied', 'Administrator access is required for this page.');
+  toast.error('Accès refusé', 'Cette page est réservée aux administrateurs.');
   return router.createUrlTree(['/']);
 };

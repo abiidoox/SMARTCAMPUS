@@ -18,8 +18,8 @@ import { SkeletonComponent } from '../../shared/ui/skeleton/skeleton';
   imports: [ButtonComponent, ButtonLinkComponent, EmptyStateComponent, ErrorStateComponent, IconComponent, PageHeaderComponent, SkeletonComponent],
   template: `
     <app-page-header
-      title="Monitoring"
-      description="Live telemetry, occupancy, and alert activity from the campus sensor network."
+      title="Supervision"
+      description="Télémétrie, occupation des salles et alertes du réseau de capteurs."
     >
       <app-button variant="outline" [loading]="loading()" (click)="reloadFrame()">
         <app-icon icon name="refresh-cw" [size]="16" /> Refresh
@@ -36,21 +36,21 @@ import { SkeletonComponent } from '../../shared/ui/skeleton/skeleton';
     } @else if (!config()) {
       <div class="card p-5"><app-skeleton width="30%" height="1rem" /><app-skeleton width="100%" height="36rem" class="mt-4" /></div>
     } @else if (!grafanaUrl()) {
-      <div class="card"><app-empty-state icon="activity" title="Monitoring dashboard not configured" description="Set GRAFANA_DASHBOARD_URL on the backend to embed a Grafana dashboard here." /></div>
+      <div class="card"><app-empty-state icon="activity" title="Tableau de bord non configuré" description="Configurez l’adresse du tableau de bord Grafana sur le serveur." /></div>
     } @else {
-      <section class="card overflow-hidden" aria-label="Live Smart Campus dashboard">
+      <section class="card overflow-hidden" aria-label="Tableau de bord Smart Campus">
         <div class="flex items-center justify-between border-b border-line bg-surface-subtle px-4 py-2.5 sm:px-5">
-          <div class="flex items-center gap-2 text-xs text-muted"><span class="size-2 rounded-full bg-success-500" aria-hidden="true"></span>Live telemetry dashboard</div>
-          <span class="text-xs text-faint">Refreshes every 5 seconds</span>
+          <div class="flex items-center gap-2 text-xs text-muted"><span class="size-2 rounded-full bg-success-500" aria-hidden="true"></span>Tableau de bord de télémétrie</div>
+          <span class="text-xs text-faint">Actualisation toutes les 5 secondes</span>
         </div>
         <div class="relative bg-surface">
           @if (frameLoading()) {
             <div class="absolute inset-0 z-10 flex items-center justify-center bg-surface" role="status">
-              <div class="flex items-center gap-2 text-sm text-muted"><app-icon name="spinner" [size]="16" class="animate-spin" /> Loading dashboard…</div>
+              <div class="flex items-center gap-2 text-sm text-muted"><app-icon name="spinner" [size]="16" class="animate-spin" /> Chargement du tableau de bord…</div>
             </div>
           }
           @if (frameUrl()) {
-            <iframe [src]="frameUrl()" title="Smart Campus live monitoring dashboard" class="h-[calc(100vh-15rem)] min-h-[600px] w-full border-0" (load)="frameLoading.set(false)"></iframe>
+            <iframe [src]="frameUrl()" title="Tableau de bord de supervision Smart Campus" class="h-[calc(100vh-15rem)] min-h-[600px] w-full border-0" (load)="frameLoading.set(false)"></iframe>
           }
         </div>
       </section>

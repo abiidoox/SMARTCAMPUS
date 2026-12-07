@@ -11,13 +11,13 @@ function firstError(control: AbstractControl): string | null {
     return String(errors['server']);
   }
   if (errors['required']) {
-    return 'This field is required.';
+    return 'Ce champ est obligatoire.';
   }
   if (errors['email']) {
-    return 'Enter a valid email address.';
+    return 'Saisissez une adresse électronique valide.';
   }
   if (errors['url']) {
-    return 'Enter a valid URL.';
+    return 'Saisissez une URL valide.';
   }
   if (errors['minlength']) {
     return `Use at least ${errors['minlength'].requiredLength} characters.`;
@@ -26,18 +26,18 @@ function firstError(control: AbstractControl): string | null {
     return `Use at most ${errors['maxlength'].requiredLength} characters.`;
   }
   if (errors['min']) {
-    return `The minimum value is ${errors['min'].min}.`;
+    return `La valeur minimale est ${errors['min'].min}.`;
   }
   if (errors['max']) {
-    return `The maximum value is ${errors['max'].max}.`;
+    return `La valeur maximale est ${errors['max'].max}.`;
   }
   if (errors['minDate']) {
-    return 'Choose a date on or after the start date.';
+    return 'Choisissez une date à partir de la date de début.';
   }
   if (errors['pattern']) {
-    return 'Enter a valid value.';
+    return 'Saisissez une valeur valide.';
   }
-  return 'Enter a valid value.';
+  return 'Saisissez une valeur valide.';
 }
 
 export function visibleFieldError(control: AbstractControl | null | undefined): string | null {

@@ -30,17 +30,17 @@ import { IconComponent } from '../../shared/ui/icon/icon';
         <span
           class="flex size-8 items-center justify-center rounded-lg bg-ink text-sm font-semibold text-white"
           aria-hidden="true"
-          >S</span
+          ><img src="/favicon.svg" alt="" width="32" height="32" /></span
         >
         <span class="min-w-0">
           <span class="block truncate text-sm font-semibold tracking-tight text-ink"
             >Smart Campus</span
           >
-          <span class="block text-[11px] text-muted">Campus operations</span>
+          <span class="block text-[11px] text-muted">Gestion du campus</span>
         </span>
       </a>
 
-      <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Primary navigation">
+      <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation principale">
         @for (group of groups(); track group.label) {
           <div class="mb-5 last:mb-0">
             <p
@@ -80,28 +80,7 @@ import { IconComponent } from '../../shared/ui/icon/icon';
       </nav>
 
       <div class="shrink-0 border-t border-line p-3">
-        <a
-          href="/api/docs/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="menu-item text-xs"
-        >
-          <app-icon name="book-open" [size]="15" class="text-faint" />
-          <span class="flex-1">API reference</span>
-          <app-icon name="external-link" [size]="12" class="text-faint" />
-        </a>
-        @if (auth.isStaff()) {
-          <a
-            href="/admin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="menu-item text-xs"
-          >
-            <app-icon name="shield" [size]="15" class="text-faint" />
-            <span class="flex-1">Django admin</span>
-            <app-icon name="external-link" [size]="12" class="text-faint" />
-          </a>
-        }
+
         <p class="mt-2 flex items-center gap-2 px-2.5 text-[11px] text-faint">
           <span class="size-1.5 rounded-full bg-success-500" aria-hidden="true"></span>
           Session active

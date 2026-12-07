@@ -10,7 +10,7 @@ import { TopbarComponent } from '../topbar/topbar';
   imports: [RouterOutlet, SidebarComponent, TopbarComponent],
   template: `
     <div class="min-h-dvh">
-      <a href="#main" class="skip-link">Skip to content</a>
+      <a href="#main" class="skip-link">Aller au contenu</a>
       <app-sidebar [open]="sidebarOpen()" (closed)="sidebarOpen.set(false)" />
 
       <div class="flex min-h-dvh flex-col lg:pl-[264px]">

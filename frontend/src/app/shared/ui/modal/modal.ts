@@ -52,7 +52,7 @@ let nextId = 0;
             <button
               type="button"
               class="-mt-1 -mr-1 rounded-md p-1.5 text-faint transition-colors hover:bg-line/50 hover:text-ink"
-              aria-label="Close dialog"
+              aria-label="Fermer la boîte de dialogue"
               (click)="closed.emit()"
             >
               <app-icon name="x" [size]="18" />

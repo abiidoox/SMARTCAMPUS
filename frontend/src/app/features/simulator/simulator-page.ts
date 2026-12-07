@@ -15,8 +15,8 @@ import { PageHeaderComponent } from '../../shared/ui/page-header/page-header';
   imports: [BadgeComponent, ButtonComponent, IconComponent, PageHeaderComponent],
   template: `
     <app-page-header
-      title="Simulator Console"
-      description="Launch controlled demo telemetry for the registered campus sensors."
+      title="Console du simulateur"
+      description="Générez des mesures de démonstration pour les capteurs enregistrés."
     >
       <app-button variant="outline" size="sm" [loading]="loading()" (click)="refresh()">
         <app-icon icon name="refresh-cw" [size]="15" /> Refresh
@@ -31,30 +31,30 @@ import { PageHeaderComponent } from '../../shared/ui/page-header/page-header';
               <app-icon name="cpu" [size]="20" />
             </span>
             <div>
-              <h2 id="simulator-title" class="section-title">IoT telemetry simulator</h2>
-              <p class="mt-0.5 text-xs text-muted">Publishes demo measurements through Mosquitto.</p>
+              <h2 id="simulator-title" class="section-title">Simulateur de télémétrie IoT</h2>
+              <p class="mt-0.5 text-xs text-muted">Publie des mesures de démonstration via Mosquitto.</p>
             </div>
           </div>
           <app-badge [tone]="status()?.running ? 'success' : 'neutral'" [dot]="true">
-            {{ status()?.running ? 'Running' : 'Stopped' }}
+            {{ status()?.running ? 'En cours' : 'Arrêté' }}
           </app-badge>
         </div>
       </div>
 
       <div class="card-body">
         <div class="grid gap-3 sm:grid-cols-3">
-          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Registered sensors</p><p class="mt-1 text-2xl font-semibold text-ink">{{ status()?.sensor_count ?? '—' }}</p></div>
-          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Cycle interval</p><p class="mt-1 text-2xl font-semibold text-ink">{{ status()?.interval_seconds ?? '—' }}<span class="ml-1 text-sm font-medium text-muted">sec</span></p></div>
-          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Process ID</p><p class="mt-1 font-mono text-2xl font-semibold text-ink">{{ status()?.pid ?? '—' }}</p></div>
+          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Capteurs enregistrés</p><p class="mt-1 text-2xl font-semibold text-ink">{{ status()?.sensor_count ?? '—' }}</p></div>
+          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Intervalle de publication</p><p class="mt-1 text-2xl font-semibold text-ink">{{ status()?.interval_seconds ?? '—' }}<span class="ml-1 text-sm font-medium text-muted">sec</span></p></div>
+          <div class="rounded-lg border border-line bg-surface-subtle p-4"><p class="text-xs text-muted">Identifiant du processus</p><p class="mt-1 font-mono text-2xl font-semibold text-ink">{{ status()?.pid ?? '—' }}</p></div>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
           @if (status()?.running) {
-            <app-button variant="danger" [loading]="changing()" (click)="stop()"><app-icon icon name="x-circle" [size]="16" /> Stop simulator</app-button>
+            <app-button variant="danger" [loading]="changing()" (click)="stop()"><app-icon icon name="x-circle" [size]="16" /> Arrêter le simulateur</app-button>
           } @else {
-            <app-button [loading]="changing()" (click)="start()"><app-icon icon name="activity" [size]="16" /> Start simulator</app-button>
+            <app-button [loading]="changing()" (click)="start()"><app-icon icon name="activity" [size]="16" /> Démarrer le simulateur</app-button>
           }
-          <p class="text-xs text-muted">Staff-only control. Measurements appear in the platform after the next cycle.</p>
+          <p class="text-xs text-muted">Commande réservée au personnel. Les mesures apparaissent après le prochain cycle.</p>
         </div>
       </div>
     </section>
@@ -72,14 +72,14 @@ export class SimulatorPageComponent implements OnInit {
 
   protected refresh(): void {
     this.loading.set(true);
-    this.simulator.status().pipe(finalize(() => this.loading.set(false))).subscribe({ next: (value) => this.status.set(value), error: (error: unknown) => this.toast.error('Could not load simulator', ApiError.from(error).message) });
+    this.simulator.status().pipe(finalize(() => this.loading.set(false))).subscribe({ next: (value) => this.status.set(value), error: (error: unknown) => this.toast.error('Impossible de charger le simulateur', ApiError.from(error).message) });
   }
 
-  protected start(): void { this.change(this.simulator.start(), 'Simulator started'); }
-  protected stop(): void { this.change(this.simulator.stop(), 'Simulator stopped'); }
+  protected start(): void { this.change(this.simulator.start(), 'Simulateur démarré'); }
+  protected stop(): void { this.change(this.simulator.stop(), 'Simulateur arrêté'); }
 
   private change(request: ReturnType<SimulatorService['start']>, title: string): void {
     this.changing.set(true);
-    request.pipe(finalize(() => this.changing.set(false))).subscribe({ next: (value) => { this.status.set(value); this.toast.success(title, value.running ? 'Demo telemetry is publishing.' : 'Demo telemetry has stopped.'); }, error: (error: unknown) => this.toast.error('Simulator action failed', ApiError.from(error).message) });
+    request.pipe(finalize(() => this.changing.set(false))).subscribe({ next: (value) => { this.status.set(value); this.toast.success(title, value.running ? 'Les mesures de démonstration sont en cours de publication.' : 'La publication des mesures de démonstration est arrêtée.'); }, error: (error: unknown) => this.toast.error('Échec de la commande du simulateur', ApiError.from(error).message) });
   }
 }

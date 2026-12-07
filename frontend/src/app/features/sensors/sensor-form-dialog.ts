@@ -32,11 +32,11 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
   template: `
     <app-modal
       [open]="open()"
-      [title]="sensor() ? 'Edit sensor' : 'Add sensor'"
+      [title]="sensor() ? 'Modifier le capteur' : 'Ajouter le capteur'"
       [description]="
         sensor()
-          ? 'Update the device registration and room assignment.'
-          : 'Register a monitoring device so the collector can attribute its readings.'
+          ? 'Modifiez les informations du capteur et la salle associée.'
+          : 'Enregistrez un capteur pour que le collecteur puisse lui associer ses mesures.'
       "
       (closed)="closed.emit()"
     >
@@ -46,14 +46,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
         }
 
         @if (!lookup.roomsLoading() && lookup.rooms().length === 0) {
-          <app-inline-alert tone="warning" title="No rooms available">
-            Create a room before registering a sensor.
+          <app-inline-alert tone="warning" title="Aucune salle disponible">
+            Créez une salle avant d’enregistrer un capteur.
           </app-inline-alert>
         }
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Device ID"
+            label="Identifiant de l’appareil"
             forId="sensor-device"
             [required]="true"
             [error]="error('device_id')"
@@ -63,14 +63,14 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
               type="text"
               class="field-input"
               formControlName="device_id"
-              placeholder="e.g. temp-a101"
+              placeholder="p. ex. temp-a101"
               autocomplete="off"
               spellcheck="false"
             />
           </app-field>
 
           <app-field
-            label="Sensor type"
+            label="Type de capteur"
             forId="sensor-type"
             [required]="true"
             [error]="error('sensor_type')"
@@ -90,13 +90,13 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
 
         <div class="grid gap-4 sm:grid-cols-2">
           <app-field
-            label="Room"
+            label="Salle"
             forId="sensor-room"
             [required]="true"
             [error]="error('room')"
           >
             <select id="sensor-room" class="field-select" formControlName="room">
-              <option [ngValue]="null" disabled>Select a room</option>
+              <option [ngValue]="null" disabled>Sélectionnez une salle</option>
               @for (room of lookup.rooms(); track room.id) {
                 <option [ngValue]="room.id">{{ room.code }} · {{ room.name }}</option>
               }
@@ -104,9 +104,9 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
           </app-field>
 
           <app-field
-            label="Unit"
+            label="Unité"
             forId="sensor-unit"
-            hint="Shown next to every reading."
+            hint="Affichée à côté de chaque mesure."
             [error]="error('unit')"
           >
             <input
@@ -114,21 +114,21 @@ import { ToggleComponent } from '../../shared/ui/toggle/toggle';
               type="text"
               class="field-input"
               formControlName="unit"
-              placeholder="e.g. °C"
+              placeholder="p. ex. °C"
               autocomplete="off"
             />
           </app-field>
         </div>
 
         <app-toggle formControlName="is_active">
-          Device is active and collecting readings
+          Le capteur est actif et collecte des mesures
         </app-toggle>
       </form>
 
       <div footer class="flex w-full items-center justify-end gap-2">
-        <app-button variant="outline" (click)="closed.emit()">Cancel</app-button>
+        <app-button variant="outline" (click)="closed.emit()">Annuler</app-button>
         <app-button [loading]="saving()" (click)="submit()">
-          {{ sensor() ? 'Save changes' : 'Create sensor' }}
+          {{ sensor() ? 'Enregistrer les modifications' : 'Créer le capteur' }}
         </app-button>
       </div>
     </app-modal>
@@ -223,7 +223,7 @@ export class SensorFormDialogComponent {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (sensor) => {
         this.toast.success(
-          existing ? 'Sensor updated' : 'Sensor created',
+          existing ? 'Capteur modifié' : 'Capteur créé',
           `${sensor.device_id} · ${sensor.room_detail.code}`,
         );
         this.saved.emit(sensor);

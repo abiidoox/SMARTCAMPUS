@@ -15,7 +15,7 @@ import { IconComponent } from '../icon/icon';
       </div>
       <h3 class="text-sm font-semibold text-ink">{{ title() }}</h3>
       <p class="mt-1 max-w-md text-sm text-muted">
-        {{ error()?.message || 'An unexpected error occurred.' }}
+        {{ error()?.message || 'Une erreur inattendue est survenue.' }}
       </p>
       <button
         type="button"
@@ -23,7 +23,7 @@ import { IconComponent } from '../icon/icon';
         (click)="retry.emit()"
       >
         <app-icon name="refresh-cw" [size]="15" />
-        Try again
+        Réessayer
       </button>
     </div>
   `,
@@ -31,6 +31,6 @@ import { IconComponent } from '../icon/icon';
 })
 export class ErrorStateComponent {
   readonly error = input<ApiError | null>(null);
-  readonly title = input('Something went wrong');
+  readonly title = input('Une erreur est survenue');
   readonly retry = output<void>();
 }

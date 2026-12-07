@@ -21,13 +21,13 @@ import { ModalComponent } from '../modal/modal';
         }
         <div footer class="flex items-center justify-end gap-2">
           <app-button variant="outline" (click)="confirm.resolve(false)">
-            {{ state.options.cancelLabel || 'Cancel' }}
+            {{ state.options.cancelLabel || 'Annuler' }}
           </app-button>
           <app-button
             [variant]="state.options.tone === 'danger' ? 'danger' : 'primary'"
             (click)="confirm.resolve(true)"
           >
-            {{ state.options.confirmLabel || 'Confirm' }}
+            {{ state.options.confirmLabel || 'Confirmer' }}
           </app-button>
         </div>
       </app-modal>

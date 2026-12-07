@@ -55,30 +55,9 @@ import { PopoverComponent } from '../../shared/ui/popover/popover';
           <div class="p-1.5">
             <a routerLink="/settings" class="menu-item">
               <app-icon name="settings" [size]="15" class="text-faint" />
-              Settings
+              Paramètres
             </a>
-            <a
-              href="/api/docs/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="menu-item"
-            >
-              <app-icon name="book-open" [size]="15" class="text-faint" />
-              <span class="flex-1">API reference</span>
-              <app-icon name="external-link" [size]="12" class="text-faint" />
-            </a>
-            @if (auth.isStaff()) {
-              <a
-                href="/admin/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="menu-item"
-              >
-                <app-icon name="shield" [size]="15" class="text-faint" />
-                <span class="flex-1">Django admin</span>
-                <app-icon name="external-link" [size]="12" class="text-faint" />
-              </a>
-            }
+
           </div>
 
           <div class="border-t border-line p-1.5">
@@ -89,7 +68,7 @@ import { PopoverComponent } from '../../shared/ui/popover/popover';
               (click)="signOut()"
             >
               <app-icon name="log-out" [size]="15" />
-              {{ signingOut() ? 'Signing out…' : 'Sign out' }}
+              {{ signingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
             </button>
           </div>
         </div>
@@ -119,7 +98,7 @@ export class UserMenuComponent {
         },
         error: () => {
           this.auth.clearSession();
-          this.toast.warning('Signed out locally', 'The server session could not be closed.');
+          this.toast.warning('Déconnexion locale réussie', 'La session du serveur n’a pas pu être fermée.');
           void this.router.navigate(['/login']);
         },
       });

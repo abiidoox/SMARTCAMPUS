@@ -18,28 +18,18 @@ import { CampusIllustrationComponent } from './campus-illustration';
           aria-hidden="true"
         ></div>
 
-        <a routerLink="/" class="relative flex items-center gap-2.5">
-          <span
-            class="flex size-8 items-center justify-center rounded-lg bg-white text-sm font-semibold text-ink"
-            aria-hidden="true"
-            >S</span
-          >
-          <span>
-            <span class="block text-sm font-semibold tracking-tight">Smart Campus</span>
-            <span class="block text-[11px] text-white/50">Campus operations</span>
-          </span>
-        </a>
+        <a routerLink="/" class="relative self-start"><img src="/smart-campus.svg" alt="Smart Campus" width="188" height="40" /></a>
 
         <div class="relative w-full max-w-xl self-center text-center">
           <p class="text-xs font-medium tracking-widest text-white/40 uppercase">
-            Operations workspace
+            Espace de supervision
           </p>
           <h1 class="mt-3 text-4xl leading-tight font-semibold tracking-tight">
-            Campus operations, clearly in view.
+            Pilotez votre campus en un coup d’œil.
           </h1>
           <p class="mt-4 text-sm leading-6 text-white/60">
-            Monitor rooms, sensors and alert conditions from a single operational
-            workspace built on your existing campus data.
+            Surveillez les salles, les capteurs et les alertes depuis un espace
+            centralisé qui exploite les données de votre campus.
           </p>
 
           <div class="my-6 flex w-full justify-center text-white/95 xl:my-7">
@@ -54,9 +44,9 @@ import { CampusIllustrationComponent } from './campus-illustration';
                 <app-icon name="activity" [size]="15" />
               </span>
               <span>
-                <span class="block text-sm font-medium">Live telemetry</span>
+                <span class="block text-sm font-medium">Télémétrie en direct</span>
                 <span class="block text-xs text-white/50"
-                  >Room conditions and device health as readings arrive.</span
+                  >Suivez les conditions des salles et l’état des capteurs.</span
                 >
               </span>
             </li>
@@ -67,9 +57,9 @@ import { CampusIllustrationComponent } from './campus-illustration';
                 <app-icon name="bell" [size]="15" />
               </span>
               <span>
-                <span class="block text-sm font-medium">Alert triage</span>
+                <span class="block text-sm font-medium">Suivi des alertes</span>
                 <span class="block text-xs text-white/50"
-                  >Acknowledge abnormal conditions with a traceable history.</span
+                  >Acquittez les alertes et consultez leur historique.</span
                 >
               </span>
             </li>
@@ -80,9 +70,9 @@ import { CampusIllustrationComponent } from './campus-illustration';
                 <app-icon name="book-open" [size]="15" />
               </span>
               <span>
-                <span class="block text-sm font-medium">Campus resources</span>
+                <span class="block text-sm font-medium">Ressources du campus</span>
                 <span class="block text-xs text-white/50"
-                  >Rooms, equipment and learning resources in one directory.</span
+                  >Retrouvez les salles, les équipements et les ressources pédagogiques.</span
                 >
               </span>
             </li>
@@ -102,7 +92,7 @@ import { CampusIllustrationComponent } from './campus-illustration';
             <span
               class="flex size-8 items-center justify-center rounded-lg bg-ink text-sm font-semibold text-white"
               aria-hidden="true"
-              >S</span
+              ><img src="/favicon.svg" alt="" width="32" height="32" /></span
             >
             <span class="text-sm font-semibold tracking-tight text-ink">Smart Campus</span>
           </a>
@@ -115,7 +105,7 @@ import { CampusIllustrationComponent } from './campus-illustration';
         </main>
 
         <footer class="px-5 pb-6 text-center text-[11px] text-faint">
-          Session protected by Django · CSRF enabled
+          Session protégée par Django · Protection CSRF active
         </footer>
       </section>
     </div>

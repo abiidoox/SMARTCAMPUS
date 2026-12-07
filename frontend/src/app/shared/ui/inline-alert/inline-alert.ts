@@ -51,7 +51,7 @@ const TONES: Record<Tone, { wrap: string; icon: string; name: IconName }> = {
         <button
           type="button"
           class="rounded p-0.5 opacity-70 transition-opacity hover:opacity-100"
-          aria-label="Dismiss"
+          aria-label="Fermer"
           (click)="dismissed.emit()"
         >
           <app-icon name="x" [size]="14" />

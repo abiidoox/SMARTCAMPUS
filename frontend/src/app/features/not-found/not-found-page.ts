@@ -18,19 +18,19 @@ import { IconComponent } from '../../shared/ui/icon/icon';
           Error 404
         </p>
         <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink">
-          Page not found
+          Page introuvable
         </h1>
         <p class="mt-2 text-sm leading-6 text-muted">
-          The page you are looking for does not exist, was moved, or you may not have
+          Cette page est introuvable, a été déplacée ou vous ne disposez peut-être pas de
           access to it.
         </p>
         <div class="mt-6 flex items-center justify-center gap-2">
           <app-button-link routerLink="/" variant="outline">
             <app-icon icon name="arrow-left" [size]="15" />
-            Back to overview
+            Retour à la vue d’ensemble
           </app-button-link>
           <app-button-link routerLink="/alerts">
-            View alerts
+            Voir les alertes
             <app-icon icon name="arrow-right" [size]="15" />
           </app-button-link>
         </div>

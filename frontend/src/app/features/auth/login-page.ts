@@ -33,23 +33,23 @@ import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert'
         >
           <app-icon name="lock" [size]="18" />
         </span>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink">Welcome back</h1>
+        <h1 class="text-2xl font-semibold tracking-tight text-ink">Bienvenue</h1>
         <p class="mt-1 text-sm text-muted">
-          Sign in with your campus account to continue.
+          Connectez-vous avec votre compte campus.
         </p>
       </div>
 
       @if (expired()) {
         <div class="mb-5">
-          <app-inline-alert tone="warning" title="Your session expired">
-            Sign in again to resume where you left off.
+          <app-inline-alert tone="warning" title="Votre session a expiré">
+            Reconnectez-vous pour reprendre votre session.
           </app-inline-alert>
         </div>
       }
 
       @if (error()) {
         <div class="mb-5">
-          <app-inline-alert tone="danger" title="Sign-in failed">
+          <app-inline-alert tone="danger" title="Échec de la connexion">
             {{ error() }}
           </app-inline-alert>
         </div>
@@ -57,7 +57,7 @@ import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert'
 
       <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4" novalidate>
         <app-field
-          label="Username"
+          label="Identifiant"
           forId="login-username"
           [required]="true"
           [error]="usernameError()"
@@ -75,7 +75,7 @@ import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert'
         </app-field>
 
         <app-field
-          label="Password"
+          label="Mot de passe"
           forId="login-password"
           [required]="true"
           [error]="passwordError()"
@@ -91,7 +91,7 @@ import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert'
             <button
               type="button"
               class="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded text-faint transition-colors hover:text-ink"
-              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
               (click)="showPassword.set(!showPassword())"
             >
               <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="16" />
@@ -106,12 +106,12 @@ import { InlineAlertComponent } from '../../shared/ui/inline-alert/inline-alert'
           [loading]="submitting()"
           class="pt-1"
         >
-          Sign in
+          Se connecter
         </app-button>
       </form>
 
       <p class="mt-6 text-center text-xs leading-5 text-muted">
-        Need access? Contact your campus administrator.
+        Besoin d’un accès ? Contactez votre administrateur.
       </p>
     </div>
   `,

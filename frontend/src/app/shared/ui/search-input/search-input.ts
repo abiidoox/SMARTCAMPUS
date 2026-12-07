@@ -31,7 +31,7 @@ import { IconComponent } from '../icon/icon';
         <button
           type="button"
           class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-faint transition-colors hover:text-ink"
-          [attr.aria-label]="'Clear ' + label()"
+          [attr.aria-label]="'Effacer : ' + label()"
           (click)="clear()"
         >
           <app-icon name="x" [size]="14" />

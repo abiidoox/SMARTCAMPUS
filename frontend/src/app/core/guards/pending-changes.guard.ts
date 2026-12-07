@@ -15,10 +15,10 @@ export const pendingChangesGuard: CanDeactivateFn<CanComponentDeactivate> = asyn
   }
 
   return inject(ConfirmService).confirm({
-    title: 'Discard unsaved changes?',
-    message: 'Your edits have not been saved. Leaving now will discard them.',
-    confirmLabel: 'Discard changes',
-    cancelLabel: 'Keep editing',
+    title: 'Abandonner les modifications non enregistrées ?',
+    message: 'Vos modifications seront perdues si vous quittez cette page.',
+    confirmLabel: 'Abandonner les modifications',
+    cancelLabel: 'Continuer la modification',
     tone: 'danger',
   });
 };

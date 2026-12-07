@@ -44,16 +44,16 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
   ],
   template: `
     <app-page-header
-      title="Overview"
-      description="Live environment health and current operational activity."
+      title="Vue d’ensemble"
+      description="État du campus et activité récente."
     >
       <app-button variant="outline" [loading]="loading()" (click)="load()">
         <app-icon icon name="refresh-cw" [size]="16" />
-        Refresh
+        Actualiser
       </app-button>
       <app-button-link routerLink="/monitoring">
         <app-icon icon name="activity" [size]="16" />
-        Open monitoring
+        Ouvrir la supervision
       </app-button-link>
     </app-page-header>
 
@@ -94,31 +94,31 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
     } @else {
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <app-stat-card
-          label="Active rooms"
+          label="Salles actives"
           [value]="statValue('active_rooms')"
           icon="door-open"
           tone="brand"
         >
-          {{ stat('total_rooms') }} registered rooms
+          {{ stat('total_rooms') }} salles enregistrées
         </app-stat-card>
         <app-stat-card
-          label="Active sensors"
+          label="Capteurs actifs"
           [value]="statValue('active_sensors')"
           icon="radio"
           tone="info"
         >
-          {{ stat('total_sensors') }} devices registered
+          {{ stat('total_sensors') }} capteurs enregistrés
         </app-stat-card>
         <app-stat-card
-          label="Measurements"
+          label="Mesures"
           [value]="statValue('total_measurements')"
           icon="chart-line"
           tone="success"
         >
-          Historical readings stored
+          Mesures conservées dans l’historique
         </app-stat-card>
         <app-stat-card
-          label="Active alerts"
+          label="Alertes actives"
           [value]="statValue('active_alerts')"
           icon="bell"
           [tone]="stat('active_alerts') > 0 ? 'danger' : 'success'"
@@ -131,16 +131,16 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
         <section class="card xl:col-span-2" aria-labelledby="activity-title">
           <div class="card-header">
             <div>
-              <h2 id="activity-title" class="section-title">Measurement activity</h2>
+              <h2 id="activity-title" class="section-title">Activité des mesures</h2>
               <p class="mt-0.5 text-xs text-muted">
-                Readings received over the last 24 hours
+                Mesures reçues au cours des dernières 24 heures
               </p>
             </div>
             <div class="text-right">
               <p class="text-lg font-semibold tracking-tight text-ink tabular-nums">
                 {{ activityTotal() }}
               </p>
-              <p class="text-[11px] text-muted">total readings</p>
+              <p class="text-[11px] text-muted">mesures au total</p>
             </div>
           </div>
           <div class="card-body">
@@ -148,9 +148,9 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
               class="flex h-44 items-end gap-1 sm:gap-1.5"
               role="img"
               [attr.aria-label]="
-                'Hourly measurement volume for the last 24 hours. Peak of ' +
+                'Volume horaire sur les dernières 24 heures. Pic de ' +
                 activityMax() +
-                ' readings per hour.'
+                ' mesures par heure.'
               "
             >
               @for (bar of bars(); track bar.hour) {
@@ -158,7 +158,7 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
                   <div
                     class="rounded-t-[3px] bg-brand-500/75 transition-colors group-hover:bg-brand-600"
                     [style.height.%]="bar.height"
-                    [title]="bar.label + ' — ' + bar.count + ' readings'"
+                    [title]="bar.label + ' — ' + bar.count + ' mesures'"
                   ></div>
                 </div>
               }
@@ -178,13 +178,13 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
         <section class="card flex flex-col" aria-labelledby="recent-alerts-title">
           <div class="card-header">
             <div>
-              <h2 id="recent-alerts-title" class="section-title">Recent alerts</h2>
-              <p class="mt-0.5 text-xs text-muted">Newest evaluated conditions</p>
+              <h2 id="recent-alerts-title" class="section-title">Alertes récentes</h2>
+              <p class="mt-0.5 text-xs text-muted">Dernières conditions évaluées</p>
             </div>
             <a
               routerLink="/alerts"
               class="text-xs font-medium text-brand-600 transition-colors hover:text-brand-700"
-              >View all</a
+              >Tout afficher</a
             >
           </div>
 
@@ -210,8 +210,8 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
           } @else {
             <app-empty-state
               icon="check-circle"
-              title="No alerts yet"
-              description="Incoming readings are being evaluated normally."
+              title="Aucune alerte"
+              description="Les mesures reçues sont analysées normalement."
             />
           }
         </section>
@@ -220,15 +220,15 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
       <section class="card mt-4" aria-labelledby="sensor-status-title">
         <div class="card-header">
           <div>
-            <h2 id="sensor-status-title" class="section-title">Sensor status</h2>
+            <h2 id="sensor-status-title" class="section-title">État des capteurs</h2>
             <p class="mt-0.5 text-xs text-muted">
-              Active devices and their latest reported reading
+              Capteurs actifs et dernières mesures reçues
             </p>
           </div>
           <a
             routerLink="/sensors"
             class="text-xs font-medium text-brand-600 transition-colors hover:text-brand-700"
-            >Manage sensors</a
+            >Gérer les capteurs</a
           >
         </div>
 
@@ -237,12 +237,12 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
             <table class="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Device</th>
-                  <th scope="col">Room</th>
+                  <th scope="col">Appareil</th>
+                  <th scope="col">Salle</th>
                   <th scope="col">Type</th>
-                  <th scope="col">Latest reading</th>
-                  <th scope="col">Last seen</th>
-                  <th scope="col">Status</th>
+                  <th scope="col">Dernière mesure</th>
+                  <th scope="col">Dernier signal</th>
+                  <th scope="col">État</th>
                 </tr>
               </thead>
               <tbody>
@@ -271,7 +271,7 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
                     </td>
                     <td>
                       <app-badge [tone]="sensor.is_active ? 'success' : 'neutral'" [dot]="true">
-                        {{ sensor.is_active ? 'Active' : 'Inactive' }}
+                        {{ sensor.is_active ? 'Actif' : 'Inactif' }}
                       </app-badge>
                     </td>
                   </tr>
@@ -282,8 +282,8 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
         } @else {
           <app-empty-state
             icon="radio"
-            title="No active sensors"
-            description="Register a device to begin collecting telemetry."
+            title="Aucun capteur actif"
+            description="Enregistrez un capteur pour commencer la collecte."
           />
         }
       </section>
@@ -292,14 +292,14 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
         <div class="card-header">
           <div>
             <h2 id="recent-measurements-title" class="section-title">
-              Recent measurements
+              Mesures récentes
             </h2>
-            <p class="mt-0.5 text-xs text-muted">Latest telemetry saved by the collector</p>
+            <p class="mt-0.5 text-xs text-muted">Dernières mesures enregistrées par le collecteur</p>
           </div>
           <a
             routerLink="/measurements"
             class="text-xs font-medium text-brand-600 transition-colors hover:text-brand-700"
-            >View history</a
+            >Voir l’historique</a
           >
         </div>
 
@@ -308,11 +308,11 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
             <table class="data-table">
               <thead>
                 <tr>
-                  <th scope="col">Recorded</th>
-                  <th scope="col">Sensor</th>
-                  <th scope="col">Room</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Received</th>
+                  <th scope="col">Relevée le</th>
+                  <th scope="col">Capteur</th>
+                  <th scope="col">Salle</th>
+                  <th scope="col">Valeur</th>
+                  <th scope="col">Reçue le</th>
                 </tr>
               </thead>
               <tbody>
@@ -340,8 +340,8 @@ import { StatCardComponent } from '../../shared/ui/stat-card/stat-card';
         } @else {
           <app-empty-state
             icon="chart-line"
-            title="No measurements yet"
-            description="Sensor readings will appear once the collector receives them."
+            title="Aucune mesure"
+            description="Les mesures apparaîtront dès leur réception par le collecteur."
           />
         }
       </section>

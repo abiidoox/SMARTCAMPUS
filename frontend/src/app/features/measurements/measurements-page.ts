@@ -33,27 +33,27 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
   ],
   template: `
     <app-page-header
-      title="Measurements"
-      description="Read-only telemetry history captured by the IoT collector."
+      title="Mesures"
+      description="Historique des mesures enregistrées par le collecteur IoT."
     />
 
-    <section class="card" aria-label="Measurements">
+    <section class="card" aria-label="Mesures">
       <div class="card-header">
         <div class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 xl:flex xl:flex-wrap xl:items-center">
           <app-search-input
             class="w-full xl:w-56"
             [value]="list.search()"
             (valueChange)="list.setSearch($event)"
-            placeholder="Search sensor or room…"
-            label="Search measurements"
+            placeholder="Rechercher un capteur ou une salle…"
+            label="Rechercher les mesures"
           />
           <select
             class="field-select w-full xl:w-52"
             [value]="sensorValue()"
             (change)="onSensorChange($event)"
-            aria-label="Filter by sensor"
+            aria-label="Filtrer par capteur"
           >
-            <option value="">All sensors</option>
+            <option value="">Tous les capteurs</option>
             @for (sensor of lookup.sensors(); track sensor.id) {
               <option [value]="sensor.id">
                 {{ sensor.device_id }} · {{ sensor.room_detail.code }}
@@ -64,9 +64,9 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="field-select w-full xl:w-44"
             [value]="roomValue()"
             (change)="onRoomChange($event)"
-            aria-label="Filter by room"
+            aria-label="Filtrer par salle"
           >
-            <option value="">All rooms</option>
+            <option value="">Toutes les salles</option>
             @for (room of lookup.rooms(); track room.id) {
               <option [value]="room.id">{{ room.code }} · {{ room.name }}</option>
             }
@@ -75,9 +75,9 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="field-select w-full xl:w-40"
             [value]="typeValue()"
             (change)="onTypeChange($event)"
-            aria-label="Filter by sensor type"
+            aria-label="Filtrer par type de capteur"
           >
-            <option value="">All types</option>
+            <option value="">Tous les types</option>
             @for (option of typeOptions; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
@@ -113,7 +113,7 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
             class="h-9 rounded-lg px-3 text-xs font-medium text-muted transition-colors hover:bg-line/40 hover:text-ink"
             (click)="resetFilters()"
           >
-            Clear filters
+            Effacer les filtres
           </button>
         }
       </div>
@@ -134,16 +134,16 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="chart-line"
-          title="No measurements found"
+          title="Aucune mesure"
           [description]="
             hasFilters()
-              ? 'Try widening the date range or clearing the filters.'
-              : 'Readings will appear once the collector receives sensor telemetry.'
+              ? 'Élargissez la période ou effacez les filtres.'
+              : 'Les mesures apparaîtront dès leur réception par le collecteur.'
           "
         >
           @if (hasFilters()) {
             <app-button variant="outline" size="sm" (click)="resetFilters()">
-              Clear filters
+              Effacer les filtres
             </app-button>
           }
         </app-empty-state>
@@ -154,27 +154,27 @@ import { SortHeaderComponent } from '../../shared/ui/sort-header/sort-header';
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('recorded_at')">
                   <app-sort-header
-                    label="Recorded"
+                    label="Relevée le"
                     field="recorded_at"
                     [active]="list.sort() === 'recorded_at'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Sensor</th>
-                <th scope="col">Room</th>
+                <th scope="col">Capteur</th>
+                <th scope="col">Salle</th>
                 <th scope="col">Type</th>
                 <th scope="col" [attr.aria-sort]="ariaSort('value')">
                   <app-sort-header
-                    label="Value"
+                    label="Valeur"
                     field="value"
                     [active]="list.sort() === 'value'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Received</th>
-                <th scope="col">Message ID</th>
+                <th scope="col">Reçue le</th>
+                <th scope="col">Identifiant du message</th>
               </tr>
             </thead>
             <tbody>

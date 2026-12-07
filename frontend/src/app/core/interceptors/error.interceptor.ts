@@ -29,11 +29,11 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
       }
 
       if (apiError.status === 0) {
-        toast.error('Network error', apiError.message);
+        toast.error('Erreur réseau', apiError.message);
       } else if (apiError.status === 403 && apiError.code === 'permission_denied') {
-        toast.error('Access denied', apiError.message);
+        toast.error('Accès refusé', apiError.message);
       } else if (apiError.status >= 500) {
-        toast.error('Server error', apiError.message);
+        toast.error('Erreur serveur', apiError.message);
       }
 
       return throwError(() => apiError);

@@ -15,17 +15,17 @@ const PAGE_SIZES = [10, 20, 50, 100];
         Showing
         <span class="font-medium text-ink-soft">{{ rangeStart() }}</span
         >–<span class="font-medium text-ink-soft">{{ rangeEnd() }}</span>
-        of <span class="font-medium text-ink-soft">{{ total() }}</span>
+        sur <span class="font-medium text-ink-soft">{{ total() }}</span>
       </p>
 
       <div class="flex items-center justify-between gap-3 sm:justify-end">
         <label class="flex items-center gap-2 text-xs text-muted">
-          <span class="hidden sm:inline">Rows</span>
+          <span class="hidden sm:inline">Lignes</span>
           <select
             class="h-8 rounded-md border border-line-strong bg-surface pr-7 pl-2 text-xs text-ink-soft shadow-xs focus:border-brand-500 focus:outline-none"
             [value]="pageSize()"
             (change)="onPageSize($event)"
-            aria-label="Rows per page"
+            aria-label="Lignes par page"
           >
             @for (size of pageSizes; track size) {
               <option [value]="size">{{ size }}</option>
@@ -38,7 +38,7 @@ const PAGE_SIZES = [10, 20, 50, 100];
             type="button"
             class="flex size-8 items-center justify-center rounded-md border border-line-strong bg-surface text-ink-soft shadow-xs transition-colors hover:bg-surface-subtle disabled:pointer-events-none disabled:opacity-40"
             [disabled]="page() <= 1"
-            aria-label="Previous page"
+            aria-label="Page précédente"
             (click)="pageChange.emit(page() - 1)"
           >
             <app-icon name="chevron-left" [size]="15" />
@@ -51,7 +51,7 @@ const PAGE_SIZES = [10, 20, 50, 100];
             type="button"
             class="flex size-8 items-center justify-center rounded-md border border-line-strong bg-surface text-ink-soft shadow-xs transition-colors hover:bg-surface-subtle disabled:pointer-events-none disabled:opacity-40"
             [disabled]="page() >= totalPages()"
-            aria-label="Next page"
+            aria-label="Page suivante"
             (click)="pageChange.emit(page() + 1)"
           >
             <app-icon name="chevron-right" [size]="15" />

@@ -40,7 +40,7 @@ const TONES: Record<Tone, { wrap: string; icon: IconName; accent: string }> = {
           <button
             type="button"
             class="-mt-1 -mr-1 rounded p-1 text-faint transition-colors hover:text-ink"
-            aria-label="Dismiss notification"
+            aria-label="Fermer la notification"
             (click)="toasts.dismiss(toast.id)"
           >
             <app-icon name="x" [size]="14" />

@@ -14,17 +14,17 @@ export function relativeTime(value: string | null | undefined): string {
 
   const minutes = Math.floor(diffMs / 60_000);
   if (minutes < 60) {
-    return `${minutes} min ago`;
+    return `il y a ${minutes} min`;
   }
 
   const hours = Math.floor(minutes / 60);
   if (hours < 24) {
-    return `${hours} h ago`;
+    return `il y a ${hours} h`;
   }
 
   const days = Math.floor(hours / 24);
   if (days < 7) {
-    return `${days} d ago`;
+    return `il y a ${days} j`;
   }
 
   return date.toLocaleDateString(undefined, {

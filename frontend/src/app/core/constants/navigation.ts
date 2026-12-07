@@ -17,23 +17,23 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'Operations',
+    label: 'Exploitation',
     items: [
-      { label: 'Overview', icon: 'layout-dashboard', route: '/' },
-      { label: 'Rooms', icon: 'door-open', route: '/rooms' },
-      { label: 'Sensors', icon: 'radio', route: '/sensors' },
-      { label: 'Measurements', icon: 'chart-line', route: '/measurements' },
-      { label: 'Alerts', icon: 'bell', route: '/alerts', badge: 'alerts' },
-      { label: 'Monitoring', icon: 'activity', route: '/monitoring' },
-      { label: 'Simulator', icon: 'cpu', route: '/simulator', roles: ['staff', 'superuser'] },
+      { label: 'Vue d’ensemble', icon: 'layout-dashboard', route: '/' },
+      { label: 'Salles', icon: 'door-open', route: '/rooms' },
+      { label: 'Capteurs', icon: 'radio', route: '/sensors' },
+      { label: 'Mesures', icon: 'chart-line', route: '/measurements' },
+      { label: 'Alertes', icon: 'bell', route: '/alerts', badge: 'alerts' },
+      { label: 'Supervision', icon: 'activity', route: '/monitoring' },
+      { label: 'Simulateur', icon: 'cpu', route: '/simulator', roles: ['staff', 'superuser'] },
     ],
   },
   {
     label: 'Campus',
     items: [
-      { label: 'Resources', icon: 'book-open', route: '/resources' },
+      { label: 'Ressources', icon: 'book-open', route: '/resources' },
       {
-        label: 'Students',
+        label: 'Étudiants',
         icon: 'graduation-cap',
         route: '/students',
         roles: ['superuser'],
@@ -42,6 +42,6 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Administration',
-    items: [{ label: 'Settings', icon: 'settings', route: '/settings' }],
+    items: [{ label: 'Paramètres', icon: 'settings', route: '/settings' }],
   },
 ];

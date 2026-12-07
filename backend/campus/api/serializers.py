@@ -14,6 +14,29 @@ from campus.models import (
 from .exceptions import InvalidCredentials
 
 
+class FrenchDisplayField(serializers.CharField):
+    labels = {
+        "Acknowledged": "Acquittée",
+        "Resolved": "Résolue",
+        "Open": "Ouverte",
+        "Warning": "Avertissement",
+        "Critical": "Critique",
+        "Temperature": "Température",
+        "Humidity": "Humidité",
+        "Occupancy": "Occupation",
+        "Book": "Livre",
+        "Equipment": "Équipement",
+        "Other": "Autre",
+        "Room capacity": "Capacité de la salle",
+        "Digital resource": "Ressource numérique",
+        "Configurable threshold": "Seuil configurable",
+    }
+
+    def to_representation(self, value):
+        label = super().to_representation(value)
+        return self.labels.get(label, label)
+
+
 class UserSerializer(serializers.Serializer):
     id = serializers.IntegerField(read_only=True)
     username = serializers.CharField(read_only=True)
@@ -92,7 +115,7 @@ class RoomSerializer(serializers.ModelSerializer):
 
 
 class SensorSummarySerializer(serializers.ModelSerializer):
-    sensor_type_display = serializers.CharField(source="get_sensor_type_display", read_only=True)
+    sensor_type_display = FrenchDisplayField(source="get_sensor_type_display", read_only=True)
     room_code = serializers.CharField(source="room.code", read_only=True)
     room_name = serializers.CharField(source="room.name", read_only=True)
 
@@ -110,7 +133,7 @@ class SensorSummarySerializer(serializers.ModelSerializer):
 
 
 class SensorSerializer(serializers.ModelSerializer):
-    sensor_type_display = serializers.CharField(source="get_sensor_type_display", read_only=True)
+    sensor_type_display = FrenchDisplayField(source="get_sensor_type_display", read_only=True)
     room_detail = RoomSummarySerializer(source="room", read_only=True)
 
     class Meta:
@@ -153,9 +176,9 @@ class MeasurementSerializer(serializers.ModelSerializer):
 
 
 class AlertRuleSummarySerializer(serializers.ModelSerializer):
-    sensor_type_display = serializers.CharField(source="get_sensor_type_display", read_only=True)
-    condition_type_display = serializers.CharField(source="get_condition_type_display", read_only=True)
-    severity_display = serializers.CharField(source="get_severity_display", read_only=True)
+    sensor_type_display = FrenchDisplayField(source="get_sensor_type_display", read_only=True)
+    condition_type_display = FrenchDisplayField(source="get_condition_type_display", read_only=True)
+    severity_display = FrenchDisplayField(source="get_severity_display", read_only=True)
 
     class Meta:
         model = AlertRule
@@ -172,9 +195,9 @@ class AlertRuleSummarySerializer(serializers.ModelSerializer):
 
 
 class AlertRuleSerializer(serializers.ModelSerializer):
-    sensor_type_display = serializers.CharField(source="get_sensor_type_display", read_only=True)
-    condition_type_display = serializers.CharField(source="get_condition_type_display", read_only=True)
-    severity_display = serializers.CharField(source="get_severity_display", read_only=True)
+    sensor_type_display = FrenchDisplayField(source="get_sensor_type_display", read_only=True)
+    condition_type_display = FrenchDisplayField(source="get_condition_type_display", read_only=True)
+    severity_display = FrenchDisplayField(source="get_severity_display", read_only=True)
 
     class Meta:
         model = AlertRule
@@ -211,20 +234,20 @@ class AlertRuleSerializer(serializers.ModelSerializer):
         if condition_type == AlertRule.ConditionType.ROOM_CAPACITY:
             if sensor_type != Sensor.SensorType.OCCUPANCY:
                 raise serializers.ValidationError(
-                    {"sensor_type": "Capacity rules apply only to occupancy sensors."}
+                    {"sensor_type": "Les règles de capacité s’appliquent uniquement aux capteurs d’occupation."}
                 )
             if min_value is not None or max_value is not None:
                 raise serializers.ValidationError(
-                    {"min_value": "Capacity rules cannot define numeric thresholds."}
+                    {"min_value": "Les règles de capacité ne peuvent pas définir de seuils numériques."}
                 )
         else:
             if min_value is None and max_value is None:
                 raise serializers.ValidationError(
-                    {"non_field_errors": ["Provide a minimum or maximum threshold."]}
+                    {"non_field_errors": ["Indiquez un seuil minimal ou maximal."]}
                 )
             if min_value is not None and max_value is not None and min_value > max_value:
                 raise serializers.ValidationError(
-                    {"non_field_errors": ["The minimum threshold must not exceed the maximum."]}
+                    {"non_field_errors": ["Le seuil minimal ne doit pas dépasser le seuil maximal."]}
                 )
 
         return attrs
@@ -236,8 +259,8 @@ class AlertSerializer(serializers.ModelSerializer):
     rule = serializers.IntegerField(source="rule_id", read_only=True)
     rule_detail = AlertRuleSummarySerializer(source="rule", read_only=True)
     measurement = serializers.IntegerField(source="measurement_id", read_only=True, allow_null=True)
-    severity_display = serializers.CharField(source="get_severity_display", read_only=True)
-    status_display = serializers.CharField(source="get_status_display", read_only=True)
+    severity_display = FrenchDisplayField(source="get_severity_display", read_only=True)
+    status_display = FrenchDisplayField(source="get_status_display", read_only=True)
 
     class Meta:
         model = Alert
@@ -266,7 +289,7 @@ class ActiveAlertsSerializer(serializers.Serializer):
 
 class EducationalResourceSerializer(serializers.ModelSerializer):
     room_detail = RoomSummarySerializer(source="room", read_only=True)
-    category_display = serializers.CharField(source="get_category_display", read_only=True)
+    category_display = FrenchDisplayField(source="get_category_display", read_only=True)
 
     class Meta:
         model = EducationalResource
@@ -330,7 +353,7 @@ class SensorOverviewSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     device_id = serializers.CharField()
     sensor_type = serializers.CharField()
-    sensor_type_display = serializers.CharField(source="get_sensor_type_display")
+    sensor_type_display = FrenchDisplayField(source="get_sensor_type_display")
     unit = serializers.CharField()
     room_code = serializers.CharField(source="room.code")
     room_name = serializers.CharField(source="room.name")

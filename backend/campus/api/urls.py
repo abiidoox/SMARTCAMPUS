@@ -1,8 +1,6 @@
 from django.urls import include, path
-from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
 
-from . import schema  # noqa: F401  (registers the session-auth OpenAPI scheme)
 from .views import (
     AlertRuleViewSet,
     AlertViewSet,
@@ -37,8 +35,5 @@ urlpatterns = [
     path("dashboard/", DashboardView.as_view(), name="api-dashboard"),
     path("monitoring/", MonitoringView.as_view(), name="api-monitoring"),
     path("simulator/", SimulatorView.as_view(), name="api-simulator"),
-    path("schema/", SpectacularAPIView.as_view(), name="api-schema"),
-    path("docs/", SpectacularSwaggerView.as_view(url_name="api-schema"), name="api-docs"),
-    path("redoc/", SpectacularRedocView.as_view(url_name="api-schema"), name="api-redoc"),
     path("", include(router.urls)),
 ]

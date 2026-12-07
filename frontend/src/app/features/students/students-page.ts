@@ -36,34 +36,34 @@ import { StudentFormDialogComponent } from './student-form-dialog';
   ],
   template: `
     <app-page-header
-      title="Students"
-      description="Campus student directory. Visible to administrators only."
+      title="Étudiants"
+      description="Annuaire des étudiants réservé aux administrateurs."
     >
       <app-button (click)="openCreate()">
         <app-icon icon name="plus" [size]="16" />
-        Add student
+        Ajouter l’étudiant
       </app-button>
     </app-page-header>
 
-    <section class="card" aria-label="Students">
+    <section class="card" aria-label="Étudiants">
       <div class="card-header">
         <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
           <app-search-input
             class="w-full sm:w-64"
             [value]="list.search()"
             (valueChange)="list.setSearch($event)"
-            placeholder="Search students…"
-            label="Search students"
+            placeholder="Rechercher les étudiants…"
+            label="Rechercher les étudiants"
           />
           <select
             class="field-select w-full sm:w-40"
             [value]="statusValue()"
             (change)="onStatusChange($event)"
-            aria-label="Filter by status"
+            aria-label="Filtrer par état"
           >
-            <option value="">All statuses</option>
-            <option value="true">Active</option>
-            <option value="false">Inactive</option>
+            <option value="">Tous les états</option>
+            <option value="true">Actif</option>
+            <option value="false">Inactif</option>
           </select>
         </div>
         <p class="text-xs text-muted">
@@ -87,16 +87,16 @@ import { StudentFormDialogComponent } from './student-form-dialog';
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="graduation-cap"
-          title="No students found"
+          title="Aucun étudiant"
           [description]="
             list.search() || statusValue()
-              ? 'Try adjusting the search or status filter.'
-              : 'Add the first student to build the campus directory.'
+              ? 'Modifiez la recherche ou le filtre d’état.'
+              : 'Ajoutez un étudiant à l’annuaire du campus.'
           "
         >
           <app-button size="sm" (click)="openCreate()">
             <app-icon icon name="plus" [size]="15" />
-            Add student
+            Ajouter l’étudiant
           </app-button>
         </app-empty-state>
       } @else {
@@ -106,7 +106,7 @@ import { StudentFormDialogComponent } from './student-form-dialog';
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('student_number')">
                   <app-sort-header
-                    label="Student number"
+                    label="Matricule"
                     field="student_number"
                     [active]="list.sort() === 'student_number'"
                     [direction]="list.direction()"
@@ -115,15 +115,15 @@ import { StudentFormDialogComponent } from './student-form-dialog';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('last_name')">
                   <app-sort-header
-                    label="Name"
+                    label="Nom"
                     field="last_name"
                     [active]="list.sort() === 'last_name'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Email</th>
-                <th scope="col">Status</th>
+                <th scope="col">Courriel</th>
+                <th scope="col">État</th>
                 <th scope="col" class="text-right">Actions</th>
               </tr>
             </thead>
@@ -149,7 +149,7 @@ import { StudentFormDialogComponent } from './student-form-dialog';
                   </td>
                   <td>
                     <app-badge [tone]="student.is_active ? 'success' : 'neutral'" [dot]="true">
-                      {{ student.is_active ? 'Active' : 'Inactive' }}
+                      {{ student.is_active ? 'Actif' : 'Inactif' }}
                     </app-badge>
                   </td>
                   <td>
@@ -158,8 +158,8 @@ import { StudentFormDialogComponent } from './student-form-dialog';
                         variant="ghost"
                         size="sm"
                         [iconOnly]="true"
-                        ariaLabel="Edit student"
-                        title="Edit student"
+                        ariaLabel="Modifier l’étudiant"
+                        title="Modifier l’étudiant"
                         (click)="openEdit(student)"
                       >
                         <app-icon name="pencil" [size]="15" />
@@ -168,8 +168,8 @@ import { StudentFormDialogComponent } from './student-form-dialog';
                         variant="danger-ghost"
                         size="sm"
                         [iconOnly]="true"
-                        ariaLabel="Delete student"
-                        title="Delete student"
+                        ariaLabel="Supprimer l’étudiant"
+                        title="Supprimer l’étudiant"
                         [loading]="deletingId() === student.id"
                         (click)="remove(student)"
                       >
@@ -259,9 +259,9 @@ export class StudentsPageComponent implements OnInit {
 
   protected async remove(student: Student): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Delete student?',
+      title: 'Supprimer l’étudiant ?',
       message: `“${student.full_name}” (${student.student_number}) will be permanently removed.`,
-      confirmLabel: 'Delete student',
+      confirmLabel: 'Supprimer l’étudiant',
       tone: 'danger',
     });
     if (!confirmed) {
@@ -274,12 +274,12 @@ export class StudentsPageComponent implements OnInit {
       .pipe(finalize(() => this.deletingId.set(null)))
       .subscribe({
         next: () => {
-          this.toast.success('Student deleted', student.full_name);
+          this.toast.success('Étudiant supprimé', student.full_name);
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not delete student', apiError.message);
+          this.toast.error('Impossible de supprimer l’étudiant', apiError.message);
         },
       });
   }

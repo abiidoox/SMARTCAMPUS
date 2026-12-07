@@ -24,12 +24,12 @@ export class AuthService {
   readonly roleLabel = computed(() => {
     const role = this.userSignal()?.role;
     if (role === 'superuser') {
-      return 'Administrator';
+      return 'Administrateur';
     }
     if (role === 'staff') {
-      return 'Staff';
+      return 'Personnel';
     }
-    return 'Member';
+    return 'Membre';
   });
 
   async bootstrap(): Promise<void> {

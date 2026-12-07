@@ -26,7 +26,7 @@ import { UserMenuComponent } from '../user-menu/user-menu';
           <button
             type="button"
             class="flex size-9 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-line/50 lg:hidden"
-            aria-label="Open navigation"
+            aria-label="Ouvrir la navigation"
             (click)="menuClicked.emit()"
           >
             <app-icon name="menu" [size]="19" />
@@ -43,15 +43,7 @@ import { UserMenuComponent } from '../user-menu/user-menu';
         </div>
 
         <div class="flex items-center gap-1">
-          <a
-            href="/api/docs/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted transition-colors hover:bg-line/40 hover:text-ink md:inline-flex"
-          >
-            API docs
-            <app-icon name="external-link" [size]="13" />
-          </a>
+
           <app-notifications-menu />
           <div class="mx-1 h-6 w-px bg-line" aria-hidden="true"></div>
           <app-user-menu />
@@ -83,6 +75,6 @@ export class TopbarComponent {
         }
       }
     }
-    return 'Overview';
+    return 'Vue d’ensemble';
   });
 }

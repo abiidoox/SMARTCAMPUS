@@ -12,7 +12,7 @@ export interface BreadcrumbItem {
   selector: 'app-breadcrumbs',
   imports: [RouterLink, IconComponent],
   template: `
-    <nav aria-label="Breadcrumb" class="mb-2">
+    <nav aria-label="Fil d’Ariane" class="mb-2">
       <ol class="flex flex-wrap items-center gap-1.5 text-xs text-muted">
         @for (item of items(); track item.label; let last = $last) {
           <li class="flex items-center gap-1.5">

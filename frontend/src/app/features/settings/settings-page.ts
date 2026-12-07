@@ -19,7 +19,6 @@ import { severityTone } from '../../core/utils/tone.utils';
 import { AvatarComponent } from '../../shared/ui/avatar/avatar';
 import { BadgeComponent } from '../../shared/ui/badge/badge';
 import { ButtonComponent } from '../../shared/ui/button/button';
-import { ButtonLinkComponent } from '../../shared/ui/button/button-link';
 import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
 import { ErrorStateComponent } from '../../shared/ui/error-state/error-state';
 import { IconComponent } from '../../shared/ui/icon/icon';
@@ -37,7 +36,6 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
     AvatarComponent,
     BadgeComponent,
     ButtonComponent,
-    ButtonLinkComponent,
     EmptyStateComponent,
     ErrorStateComponent,
     IconComponent,
@@ -51,22 +49,22 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
   ],
   template: `
     <app-page-header
-      title="Settings"
-      description="Manage alert rules, review your account and access platform tools."
+      title="Paramètres"
+      description="Gérez les règles d’alerte et consultez votre compte."
     />
 
     <section class="card" aria-labelledby="alert-rules-title">
       <div class="card-header">
         <div>
-          <h2 id="alert-rules-title" class="section-title">Alert rules</h2>
+          <h2 id="alert-rules-title" class="section-title">Règles d’alerte</h2>
           <p class="mt-0.5 text-xs text-muted">
-            Conditions evaluated against incoming sensor readings.
+            Conditions évaluées à chaque nouvelle mesure.
           </p>
         </div>
         @if (auth.isStaff()) {
           <app-button size="sm" (click)="openCreate()">
             <app-icon icon name="plus" [size]="15" />
-            Add rule
+            Ajouter la règle
           </app-button>
         }
       </div>
@@ -74,8 +72,8 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
       @if (!auth.isStaff()) {
         <div class="px-4 pt-4 sm:px-5">
           <app-inline-alert tone="neutral">
-            Alert rules are read-only for members. Staff access is required to make
-            changes.
+            Les membres peuvent consulter les règles. Seul le personnel peut les
+            modifier.
           </app-inline-alert>
         </div>
       }
@@ -85,16 +83,16 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
           class="w-full sm:w-56"
           [value]="list.search()"
           (valueChange)="list.setSearch($event)"
-          placeholder="Search rules…"
-          label="Search alert rules"
+          placeholder="Rechercher les règles…"
+          label="Rechercher des règles d’alerte"
         />
         <select
           class="field-select w-full sm:w-40"
           [value]="typeValue()"
           (change)="onTypeChange($event)"
-          aria-label="Filter by sensor type"
+          aria-label="Filtrer par type de capteur"
         >
-          <option value="">All types</option>
+          <option value="">Tous les types</option>
           @for (option of typeOptions; track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
           }
@@ -103,9 +101,9 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
           class="field-select w-full sm:w-40"
           [value]="severityValue()"
           (change)="onSeverityChange($event)"
-          aria-label="Filter by severity"
+          aria-label="Filtrer par gravité"
         >
-          <option value="">All severities</option>
+          <option value="">Toutes les gravités</option>
           @for (option of severityOptions; track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
           }
@@ -114,11 +112,11 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
           class="field-select w-full sm:w-36"
           [value]="statusValue()"
           (change)="onStatusChange($event)"
-          aria-label="Filter by status"
+          aria-label="Filtrer par état"
         >
-          <option value="">All statuses</option>
-          <option value="true">Active</option>
-          <option value="false">Inactive</option>
+          <option value="">Tous les états</option>
+          <option value="true">Actif</option>
+          <option value="false">Inactif</option>
         </select>
       </div>
 
@@ -138,21 +136,21 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
       } @else if (list.isEmpty()) {
         <app-empty-state
           icon="sliders"
-          title="No alert rules found"
+          title="Aucune règle d’alerte"
           [description]="
             hasFilters()
-              ? 'Try adjusting the search or filters.'
-              : 'Create a rule to start evaluating incoming sensor readings.'
+              ? 'Modifiez la recherche ou les filtres.'
+              : 'Créez une règle pour évaluer les mesures reçues.'
           "
         >
           @if (auth.isStaff() && !hasFilters()) {
             <app-button size="sm" (click)="openCreate()">
               <app-icon icon name="plus" [size]="15" />
-              Add rule
+              Ajouter la règle
             </app-button>
           } @else if (hasFilters()) {
             <app-button variant="outline" size="sm" (click)="list.resetFilters()">
-              Clear filters
+              Effacer les filtres
             </app-button>
           }
         </app-empty-state>
@@ -163,7 +161,7 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
               <tr>
                 <th scope="col" [attr.aria-sort]="ariaSort('name')">
                   <app-sort-header
-                    label="Rule"
+                    label="Règle"
                     field="name"
                     [active]="list.sort() === 'name'"
                     [direction]="list.direction()"
@@ -172,7 +170,7 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
                 </th>
                 <th scope="col" [attr.aria-sort]="ariaSort('sensor_type')">
                   <app-sort-header
-                    label="Sensor type"
+                    label="Type de capteur"
                     field="sensor_type"
                     [active]="list.sort() === 'sensor_type'"
                     [direction]="list.direction()"
@@ -180,17 +178,17 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
                   />
                 </th>
                 <th scope="col">Condition</th>
-                <th scope="col">Threshold</th>
+                <th scope="col">Seuil</th>
                 <th scope="col" [attr.aria-sort]="ariaSort('severity')">
                   <app-sort-header
-                    label="Severity"
+                    label="Gravité"
                     field="severity"
                     [active]="list.sort() === 'severity'"
                     [direction]="list.direction()"
                     (sortChange)="list.setSort($event)"
                   />
                 </th>
-                <th scope="col">Status</th>
+                <th scope="col">État</th>
                 @if (auth.isStaff()) {
                   <th scope="col" class="text-right">Actions</th>
                 }
@@ -210,7 +208,7 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
                   </td>
                   <td>
                     <app-badge [tone]="rule.is_active ? 'success' : 'neutral'" [dot]="true">
-                      {{ rule.is_active ? 'Active' : 'Inactive' }}
+                      {{ rule.is_active ? 'Actif' : 'Inactif' }}
                     </app-badge>
                   </td>
                   @if (auth.isStaff()) {
@@ -220,8 +218,8 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
                           variant="ghost"
                           size="sm"
                           [iconOnly]="true"
-                          ariaLabel="Edit alert rule"
-                          title="Edit alert rule"
+                          ariaLabel="Modifier la règle d’alerte"
+                          title="Modifier la règle d’alerte"
                           (click)="openEdit(rule)"
                         >
                           <app-icon name="pencil" [size]="15" />
@@ -230,8 +228,8 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
                           variant="danger-ghost"
                           size="sm"
                           [iconOnly]="true"
-                          ariaLabel="Delete alert rule"
-                          title="Delete alert rule"
+                          ariaLabel="Supprimer la règle d’alerte"
+                          title="Supprimer la règle d’alerte"
                           [loading]="deletingId() === rule.id"
                           (click)="remove(rule)"
                         >
@@ -263,8 +261,8 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
       <section class="card" aria-labelledby="profile-title">
         <div class="card-header">
           <div>
-            <h2 id="profile-title" class="section-title">Account</h2>
-            <p class="mt-0.5 text-xs text-muted">Your authenticated campus identity.</p>
+            <h2 id="profile-title" class="section-title">Compte</h2>
+            <p class="mt-0.5 text-xs text-muted">Votre identité sur la plateforme.</p>
           </div>
           <app-badge [tone]="auth.isSuperuser() ? 'brand' : auth.isStaff() ? 'info' : 'neutral'">
             {{ auth.roleLabel() }}
@@ -277,29 +275,29 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
               <div class="min-w-0">
                 <p class="truncate text-sm font-semibold text-ink">{{ user.display_name }}</p>
                 <p class="truncate text-xs text-muted">@{{ user.username }}</p>
-                <p class="truncate text-xs text-muted">{{ user.email || 'No email on file' }}</p>
+                <p class="truncate text-xs text-muted">{{ user.email || 'Aucune adresse enregistrée' }}</p>
               </div>
             </div>
 
             <dl class="mt-5 grid grid-cols-1 gap-3 border-t border-line pt-5 text-sm sm:grid-cols-2">
               <div>
-                <dt class="text-xs text-muted">Role</dt>
+                <dt class="text-xs text-muted">Rôle</dt>
                 <dd class="mt-0.5 font-medium text-ink">{{ auth.roleLabel() }}</dd>
               </div>
               <div>
-                <dt class="text-xs text-muted">Account status</dt>
+                <dt class="text-xs text-muted">État du compte</dt>
                 <dd class="mt-0.5">
                   <app-badge [tone]="user.is_active ? 'success' : 'neutral'" [dot]="true">
-                    {{ user.is_active ? 'Active' : 'Inactive' }}
+                    {{ user.is_active ? 'Actif' : 'Inactif' }}
                   </app-badge>
                 </dd>
               </div>
               <div>
-                <dt class="text-xs text-muted">Last sign-in</dt>
+                <dt class="text-xs text-muted">Dernière connexion</dt>
                 <dd class="mt-0.5 text-ink-soft">{{ dateTime(user.last_login) }}</dd>
               </div>
               <div>
-                <dt class="text-xs text-muted">Member since</dt>
+                <dt class="text-xs text-muted">Membre depuis</dt>
                 <dd class="mt-0.5 text-ink-soft">{{ date(user.date_joined) }}</dd>
               </div>
             </dl>
@@ -310,9 +308,9 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
       <section class="card" aria-labelledby="security-title">
         <div class="card-header">
           <div>
-            <h2 id="security-title" class="section-title">Session &amp; access</h2>
+            <h2 id="security-title" class="section-title">Session et accès</h2>
             <p class="mt-0.5 text-xs text-muted">
-              Authentication and platform entry points.
+              Authentification et accès à la plateforme.
             </p>
           </div>
         </div>
@@ -320,33 +318,24 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
           <div class="flex items-start gap-3 rounded-lg border border-line bg-surface-subtle px-4 py-3">
             <app-icon name="lock" [size]="16" class="mt-0.5 text-success-600" />
             <div>
-              <p class="text-sm font-medium text-ink">Session authentication</p>
+              <p class="text-sm font-medium text-ink">Authentification par session</p>
               <p class="mt-0.5 text-xs text-muted">
-                Signed in with an HttpOnly Django session cookie.
+                La session repose sur un cookie Django HttpOnly.
               </p>
             </div>
           </div>
           <div class="flex items-start gap-3 rounded-lg border border-line bg-surface-subtle px-4 py-3">
             <app-icon name="shield" [size]="16" class="mt-0.5 text-brand-600" />
             <div>
-              <p class="text-sm font-medium text-ink">CSRF protection</p>
+              <p class="text-sm font-medium text-ink">Protection CSRF</p>
               <p class="mt-0.5 text-xs text-muted">
-                Every write request is verified against a rotating CSRF token.
+                Chaque modification est vérifiée à l’aide d’un jeton CSRF renouvelé.
               </p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-            <app-button-link href="/api/docs/" [external]="true" variant="outline" size="sm">
-              <app-icon icon name="book-open" [size]="15" />
-              API reference
-            </app-button-link>
-            @if (auth.isStaff()) {
-              <app-button-link href="/admin/" [external]="true" variant="outline" size="sm">
-                <app-icon icon name="shield" [size]="15" />
-                Django admin
-              </app-button-link>
-            }
+
             <app-button
               variant="danger-ghost"
               size="sm"
@@ -355,7 +344,7 @@ import { AlertRuleFormDialogComponent } from './alert-rule-form-dialog';
               (click)="signOut()"
             >
               <app-icon icon name="log-out" [size]="15" />
-              Sign out
+              Se déconnecter
             </app-button>
           </div>
         </div>
@@ -443,7 +432,7 @@ export class SettingsPageComponent implements OnInit {
 
   protected threshold(rule: AlertRule): string {
     if (rule.condition_type === 'ROOM_CAPACITY') {
-      return 'Room capacity';
+      return 'Capacité de la salle';
     }
     const parts: string[] = [];
     if (rule.min_value !== null) {
@@ -481,11 +470,11 @@ export class SettingsPageComponent implements OnInit {
 
   protected async remove(rule: AlertRule): Promise<void> {
     const confirmed = await this.confirm.confirm({
-      title: 'Delete alert rule?',
+      title: 'Supprimer la règle d’alerte ?',
       message: `“${rule.name}” will stop evaluating new readings.`,
       details:
-        'Rules with existing alert history are protected and cannot be deleted. Deactivate the rule instead.',
-      confirmLabel: 'Delete rule',
+        'Les règles liées à un historique d’alertes sont protégées. Désactivez la règle pour cesser de l’appliquer.',
+      confirmLabel: 'Supprimer la règle',
       tone: 'danger',
     });
     if (!confirmed) {
@@ -498,12 +487,12 @@ export class SettingsPageComponent implements OnInit {
       .pipe(finalize(() => this.deletingId.set(null)))
       .subscribe({
         next: () => {
-          this.toast.success('Alert rule deleted', rule.name);
+          this.toast.success('Règle d’alerte supprimée', rule.name);
           void this.list.load();
         },
         error: (error: unknown) => {
           const apiError = ApiError.from(error);
-          this.toast.error('Could not delete alert rule', apiError.message);
+          this.toast.error('Impossible de supprimer la règle d’alerte', apiError.message);
         },
       });
   }
